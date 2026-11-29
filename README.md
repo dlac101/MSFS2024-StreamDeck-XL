@@ -66,7 +66,7 @@ docs/
   b737-max8.md  Boeing 737 MAX 8 profile (MSFS 2024 default): main page and child pages, Profile Manager mapping, key-by-key reference
   navigation.md         how pages connect (folders, back key) and the planned pages
   roadmap.md            what is built, what the plan and community profiles offer, gap list and planned units
-  icons.md              optional local icon builds of the C172 G1000, A32NX, VisionJet and CJ4 profiles and the local icon package (Guenseli pack, personal use only, never committed)
+  icons.md              optional local icon builds of the C172 G1000, A32NX, VisionJet, CJ4 and 737 MAX 8 profiles and the local icon package (Guenseli pack, personal use only, never committed)
   package.md            the package: build, install with the Profile Manager, aircraft mapping, update
   aircraft-mappings.md  every variable/event used, with verification status
   reference/            files copied out of the sim (InputEvents.txt etc.)
@@ -92,7 +92,7 @@ In the repository folder, run `python tools/package/build_package.py`. It builds
 `pilotsdeck/MSFS2024-XL/_Releases/MSFS2024-XL v<version>.ppp` (not committed) from the committed work
 folder `pilotsdeck/MSFS2024-XL/_Package/`; you install it with PilotsDeck's Profile Manager. Build, install,
 aircraft mapping and update steps: [docs/package.md](docs/package.md) (not yet tested with the Profile Manager).
-Local icon package (personal use only, never committed; installed with the Profile Manager on 2026-11-15, look tests not yet done): `python tools/package/build_icon_package.py` packs the icon profiles, their images, the other profiles and the scripts into one `.ppp` under the git-ignored `.local/` ([docs/icons.md](docs/icons.md)).
+Local icon package (personal use only, never committed; installed with the Profile Manager on 2026-11-15, look tests not yet done): `python tools/package/build_icon_package.py` packs the icon profiles, their images, the other profiles, the scripts and `Images/XL24-PadLit.png` into one `.ppp` under the git-ignored `.local/` ([docs/icons.md](docs/icons.md)).
 
 ## Ground rules (from the plan)
 

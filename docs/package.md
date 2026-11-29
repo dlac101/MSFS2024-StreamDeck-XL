@@ -96,11 +96,11 @@ Profiles).
 
 `python tools/package/build_icon_package.py` builds a second package from the local icon builds in the
 git-ignored `.local/` folder: the icon profiles in place of the plain profiles they copy, their images, the
-other committed profiles and the scripts, written only to `.local/package/`. It is for your own Profile
-Manager install, never for a release or an upload; build and install steps: [icons.md](icons.md). It was
-installed with the Profile Manager on 2026-11-15 (the C172 G1000 and A32NX icon profiles imported, its images
-and scripts copied into the plugin folder); its look tests are not done yet. The public package above stays
-icon-free and unchanged.
+other committed profiles, the scripts and the image `Images/XL24-PadLit.png`, written only to
+`.local/package/`. It is for your own Profile Manager install, never for a release or an upload; build and
+install steps: [icons.md](icons.md). It was installed with the Profile Manager on 2026-11-15 (the C172 G1000
+and A32NX icon profiles imported, its images and scripts copied into the plugin folder); its look tests are
+not done yet. The public package above stays icon-free and unchanged.
 
 ## For maintainers: versions and releases
 

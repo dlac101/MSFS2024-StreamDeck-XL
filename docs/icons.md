@@ -58,9 +58,10 @@ It checks that every icon build (one per `tools/profilegen/icons-*.json` mapping
 (section 4), the VisionJet one (section 5), the CJ4 one (section 6) and the 737 MAX 8 one (section 7)) is
 complete and matches the committed files, then writes
 `.local\package\MSFS2024-XL-Icons v<version>-<commit>.ppp`: the icon profiles, their images, the committed
-profiles that have no icon version, and the Lua scripts. It refuses, writing nothing, when an icon build is
-missing or out of date (delete the `.local\icons` folder and rebuild as above) and when the output folder is
-not a git-ignored folder inside `.local\`. Personal use only, like everything in `.local\`. Five mappings
+profiles that have no icon version, the Lua scripts and the package's own `XL24-PadLit.png` (the committed
+`Images/` files, as the public package build packs them). It refuses, writing nothing, when an icon build
+is missing or out of date (delete the `.local\icons` folder and rebuild as above) and when the output folder
+is not a git-ignored folder inside `.local\`. Personal use only, like everything in `.local\`. Five mappings
 are committed (this one and sections 4 to 7), so it packs only after all five icon builds, the 737 MAX 8
 one included, are built.
 
