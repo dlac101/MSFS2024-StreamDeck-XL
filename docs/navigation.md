@@ -108,7 +108,8 @@ title alignment where it moved (VIEWS, MORE, SYSTEMS, CHECKLIST and ICE/ENV midd
 | Main page key | Child page | Holds now |
 |---|---|---|
 | 1,7 `TRIM` | trim | the C172's current trim page (elevator trim keys and gauge, rudder trim keys and gauge) without its aileron trim keys (V-2) |
-| 1,8 `VIEWS` | views | the C172's views page, plus MAP at 1,7 (V-UX) |
+| 1,8 `VIEWS` | views | the C172's views row and MAP at 1,7 (V-UX); pilot and instrument view keys and the OUTSIDE folder (VIEWS-1) |
+| views 1,8 `OUTSIDE` | outside (second level) | back key (to VIEWS); CHASE, the camera readouts, 8 external quick views and 16 environment camera views (VIEWS-1) |
 | 2,7 `AUTOPILOT` | autopilot | the C172's page with the G3000 course keys, HDG sync, VNV by the SF50's input event, LVL, A/T, TOGA and A/T MGD; V-2 adds FMS SPD, YD and MAN SPD; V-3: the step keys hold to repeat (under MORE 1,6 until V-UX) |
 | 2,8 `RADIOS` | radios | the C172's page plus a BARO column (V-3); COM1, CDI and the BARO press and long press from main (V-UX; under MORE 1,8 until then) |
 | 3,7 `SIM RATE` | simrate | the C172's sim rate page as it is (`XL24-SIMRATE.lua`) |

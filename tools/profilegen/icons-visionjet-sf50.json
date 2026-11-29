@@ -1,5 +1,5 @@
 {
-  "_about": "Key-to-icon mapping for the LOCAL icon build of the MSFS 2024 default Cirrus Vision SF50 profile (docs/icons.md; personal use only, never committed: the icon profile and the images are written to the git-ignored .local/ folder). Names and sha256 only, in the form of icons-a32nx.json. Rows of keys copied from the C172 G1000 profile are icons-c172-g1000.json's rows for the same page, position and title; the new keys (main N1, the autopilot A/T, LVL, TOGA and A/T MGD keys, MORE ENGINE and the engine page) use pack files that the C172 and A32NX mappings already name. V-2 rows: main RECOG and ICE, the trim page's rudder trim keys (the C172's rows; the TRIM and TRIM DEG rows are gone), the autopilot FMS SPD, YD and MAN SPD keys, MORE SYSTEMS (the C172's row) and ICE/ENV (6-OVHD.png, as icons-a32nx.json), and the systems and iceenv pages; the new files Arrow_L.png, Arrow_R.png and 6-OVHD.png come with their sha256 from the C172 and A32NX mappings. Not yet look-tested. V-3 rows: the radios page's BARO column (BARO readout, BARO+ and BARO-, with pack files the mapping already names); the step keys that now hold to repeat keep their rows. V-UX rows: the VisionJet's own main page (the moved main keys keep their pack file and reason at their new position; the new A/T DISC key at 4,4 uses the button pair G1000_Button_new_on.png / G1000_Button_new_off.png that the mapping already names; COM PAD at main 3,8 and CHECKLIST at more 1,5 keep their folder images), the AUTOPILOT, RADIOS and SYSTEMS folder rows on main, the keys that moved from main to systems (row 3 and row 4), radios (CDI; COM1 at radios 4,2 stays left as is) and views (MAP), and three fewer rows on more. No pack file added or dropped. Not yet look-tested.",
+  "_about": "Key-to-icon mapping for the LOCAL icon build of the MSFS 2024 default Cirrus Vision SF50 profile (docs/icons.md; personal use only, never committed: the icon profile and the images are written to the git-ignored .local/ folder). Names and sha256 only, in the form of icons-a32nx.json. Rows of keys copied from the C172 G1000 profile are icons-c172-g1000.json's rows for the same page, position and title; the new keys (main N1, the autopilot A/T, LVL, TOGA and A/T MGD keys, MORE ENGINE and the engine page) use pack files that the C172 and A32NX mappings already name. V-2 rows: main RECOG and ICE, the trim page's rudder trim keys (the C172's rows; the TRIM and TRIM DEG rows are gone), the autopilot FMS SPD, YD and MAN SPD keys, MORE SYSTEMS (the C172's row) and ICE/ENV (6-OVHD.png, as icons-a32nx.json), and the systems and iceenv pages; the new files Arrow_L.png, Arrow_R.png and 6-OVHD.png come with their sha256 from the C172 and A32NX mappings. Not yet look-tested. V-3 rows: the radios page's BARO column (BARO readout, BARO+ and BARO-, with pack files the mapping already names); the step keys that now hold to repeat keep their rows. V-UX rows: the VisionJet's own main page (the moved main keys keep their pack file and reason at their new position; the new A/T DISC key at 4,4 uses the button pair G1000_Button_new_on.png / G1000_Button_new_off.png that the mapping already names; COM PAD at main 3,8 and CHECKLIST at more 1,5 keep their folder images), the AUTOPILOT, RADIOS and SYSTEMS folder rows on main, the keys that moved from main to systems (row 3 and row 4), radios (CDI; COM1 at radios 4,2 stays left as is) and views (MAP), and three fewer rows on more. No pack file added or dropped. Not yet look-tested. VIEWS-1 rows: the views page's new pilot and instrument view keys and the outside page's view keys and CHASE use the button pair G1000_Button_new_on.png / G1000_Button_new_off.png (lit bar = this view is active), the outside page's three readouts the readout face of views 1,4 to 1,6, the OUTSIDE folder at views 1,8 the folder file of main 1,8 VIEWS, and the outside back key the back key file; no pack file added or dropped.",
   "pack_root": "A:/FS2024 Stuff/PilotsDeck/Icon Pack Guenseli_1_7_iUdcY",
   "pack_readme_sha256": "015a544924866720dee95c1e8fa56f6eca9aa867599f73cf1f0ac86eb3f54e1b",
   "data": "tools/profilegen/visionjet-sf50.json",
@@ -550,6 +550,379 @@
       "pass": 2,
       "default": "PMS-Buttons_map.png",
       "reason": "map icon (baked 'Map' label at the bottom; title MAP at the top) (taste, A-6)"
+    },
+    {
+      "page": "views",
+      "pos": "1,8",
+      "title": "OUTSIDE",
+      "pass": 1,
+      "image": "SD_Folder_Plane.png",
+      "reason": "folder: green folder with aircraft, the views outside it (as main 1,8 VIEWS)"
+    },
+    {
+      "page": "views",
+      "pos": "2,1",
+      "title": "SEAT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "2,2",
+      "title": "DISPLAYS",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "2,3",
+      "title": "LOW",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "2,4",
+      "title": "PANEL",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,1",
+      "title": "MFD L",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,2",
+      "title": "MFD R",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,3",
+      "title": "PANEL WIDE",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,4",
+      "title": "AP",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,5",
+      "title": "THROTTLE",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,6",
+      "title": "START",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,7",
+      "title": "OVERHEAD",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "views",
+      "pos": "3,8",
+      "title": "HOBBS",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "1,1",
+      "title": null,
+      "pass": 1,
+      "image": "Folder_out.png",
+      "reason": "back key: green 'out of folder' icon, as views 1,1"
+    },
+    {
+      "page": "outside",
+      "pos": "1,3",
+      "title": "CHASE",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "1,4",
+      "title": "CAMERA",
+      "pass": 1,
+      "default": "G1000_Button2_breit.png",
+      "reason": "readout: dark display face, value readable"
+    },
+    {
+      "page": "outside",
+      "pos": "1,5",
+      "title": "VIEW",
+      "pass": 1,
+      "default": "G1000_Button2_breit.png",
+      "reason": "readout: dark display face, value readable"
+    },
+    {
+      "page": "outside",
+      "pos": "1,6",
+      "title": "VIEW NO",
+      "pass": 1,
+      "default": "G1000_Button2_breit.png",
+      "reason": "readout: dark display face, value readable"
+    },
+    {
+      "page": "outside",
+      "pos": "2,1",
+      "title": "LEFT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,2",
+      "title": "NOSE",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,3",
+      "title": "RIGHT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,4",
+      "title": "TOP",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,5",
+      "title": "R FRONT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,6",
+      "title": "L FRONT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,7",
+      "title": "R REAR",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "2,8",
+      "title": "L REAR",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,1",
+      "title": "TAIL CAM",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,2",
+      "title": "WING",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,3",
+      "title": "GEAR",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,4",
+      "title": "NOSE",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,5",
+      "title": "NOSE CL",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,6",
+      "title": "L FRONT 3/4",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,7",
+      "title": "NOSE LOW",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "3,8",
+      "title": "TAIL",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,1",
+      "title": "OVERHEAD",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,2",
+      "title": "R REAR 3/4",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,3",
+      "title": "COCKPIT EXT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,4",
+      "title": "AFT VIEW",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,5",
+      "title": "R SEAT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,6",
+      "title": "C SEAT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,7",
+      "title": "DOOR",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
+    },
+    {
+      "page": "outside",
+      "pos": "4,8",
+      "title": "L SEAT",
+      "pass": 2,
+      "on": "G1000_Button_new_on.png",
+      "off": "G1000_Button_new_off.png",
+      "reason": "lit bar = this view is active (as COCKPIT/EXTERNAL)"
     },
     {
       "page": "checklist",

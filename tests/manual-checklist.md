@@ -1092,12 +1092,11 @@ with the mouse and check that the key follows without a key being pressed.
 ## P5-PKG: package install (C172 G1000)
 
 Reference: [docs/package.md](../docs/package.md). The package `MSFS2024-XL v0.2.ppp` holds five profiles
-(`MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`, `MSFS2024 737 MAX 8`), seven
+(`MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`, `MSFS2024 737 MAX 8`), eight
 Lua scripts (`XL24-SIMRATE.lua`, `XL24-COMPAD.lua`, `XL24-XPDRPAD.lua`, `XL24-A32NX.lua`, `XL24-SF50.lua`,
-`XL24-CJ4.lua`, `XL24-B737.lua`) and one image (`Images/XL24-PadLit.png`). Not yet tested with the Profile
-Manager.
-Record: date, Stream Deck app version, PilotsDeck version (0.9.7, patched build), MSFS 2024 version. Never
-re-run the PilotsDeck installer or update the plugin for this (docs/installation.md).
+`XL24-CJ4.lua`, `XL24-B737.lua`, `XL24-VIEWS.lua`) and one image (`Images/XL24-PadLit.png`). Not yet tested
+with the Profile Manager. Record: date, Stream Deck app version, PilotsDeck version (0.9.7, patched build),
+MSFS 2024 version. Never re-run the PilotsDeck installer or update the plugin for this (docs/installation.md).
 
 **Build (no sim needed)**
 - [ ] In the repository folder: `python tools/package/build_package.py`. It ends with `package ...`,
@@ -1119,11 +1118,11 @@ re-run the PilotsDeck installer or update the plugin for this (docs/installation
 - [ ] An earlier install's `MSFS2024 C172 POC` (the Phase 1 profile; this package no longer holds it) is left
   as it is: delete it in the Stream Deck app (Preferences > Profiles) if you don't need it, or tick "none".
 - [ ] `Get-FileHash` of the plugin's `Scripts\XL24-COMPAD.lua`, `Scripts\XL24-SIMRATE.lua`,
-  `Scripts\XL24-XPDRPAD.lua`, `Scripts\XL24-A32NX.lua`, `Scripts\XL24-SF50.lua`, `Scripts\XL24-CJ4.lua` and
-  `Scripts\XL24-B737.lua` equals the sha256 the build printed for the same `Scripts/` entry. The image: record
-  whether the plugin's `Images\XL24-PadLit.png` is there after the install and, if so, whether its
-  `Get-FileHash` equals the sha256 the build printed for `Images/XL24-PadLit.png`. If it is not there, copy it
-  by hand (docs/package.md, "Install").
+  `Scripts\XL24-XPDRPAD.lua`, `Scripts\XL24-A32NX.lua`, `Scripts\XL24-SF50.lua`, `Scripts\XL24-CJ4.lua`,
+  `Scripts\XL24-B737.lua` and `Scripts\XL24-VIEWS.lua` equals the sha256 the build printed for the same
+  `Scripts/` entry. The image: record whether the plugin's `Images\XL24-PadLit.png` is there after the install
+  and, if so, whether its `Get-FileHash` equals the sha256 the build printed for `Images/XL24-PadLit.png`. If
+  it is not there, copy it by hand (docs/package.md, "Install").
 - [ ] The plugin's `Profiles\` folder holds the package's five `.streamDeckProfile` files, `DeviceInfo.json`,
   and no `_work` folder (note any `MSFS2024 C172 POC.streamDeckProfile` an earlier install left there).
 
@@ -1928,6 +1927,84 @@ These steps decide whether a wait in the script (the end of a light, the reads a
 - [ ] Record each step's result with the date, the MSFS version, the SF50 preset and which build (plain or icon);
   the "Verified" cells of aircraft-mappings.md's V-PAD rows; whether the green is clear and long enough, whether
   14 is the right text size, and every change.
+
+## VisionJet SF50 profile (VIEWS-1)
+
+The camera view keys of `MSFS2024 VisionJet`: pilot and instrument views on VIEWS (main 1,8) and the outside
+page (VIEWS 1,8 `OUTSIDE`) with CHASE, the camera readouts, the external quick views and the environment
+cameras (docs/visionjet-sf50.md, "Views and outside views (VIEWS-1)"; 15 pages, 236 keys). Not yet tested.
+Needs the new script `XL24-VIEWS.lua` in the plugin's Scripts folder. The Install and Look steps need no sim;
+every other step needs a flight loaded in the SF50. Record: date, MSFS 2024 version, SF50 preset, and which
+build (plain or icon).
+
+**Install**
+- [ ] Install the package (docs/package.md, "Install"; the Profile Manager copies `XL24-VIEWS.lua` into the
+  plugin's Scripts folder), or copy `pilotsdeck/MSFS2024-XL/_Package/Scripts/XL24-VIEWS.lua` into
+  `%APPDATA%\Elgato\StreamDeck\Plugins\com.extension.pilotsdeck.sdPlugin\Scripts\` and import
+  `MSFS2024 VisionJet.streamDeckProfile`; the profile mapping stays (same name). `Get-FileHash` of the copy
+  equals the repository file's.
+
+**Look (no sim needed)**
+- [ ] VIEWS: row 1 as before plus OUTSIDE at 1,8; row 2 SEAT, DISPLAYS, LOW, PANEL; row 3 MFD L, MFD R, PANEL
+  WIDE, AP, THROTTLE, START, OVERHEAD, HOBBS; row 4 empty. Every title is inside its key and readable (record
+  any that is cut or too small: PANEL WIDE and, on OUTSIDE, R REAR 3/4 at 12, L FRONT 3/4 and COCKPIT EXT at
+  11).
+- [ ] OUTSIDE: back key, CHASE at 1,3, CAMERA, VIEW and VIEW NO at 1,4 to 1,6; rows 2 to 4 as the doc's
+  layout.
+- [ ] With the icon build: the view keys and CHASE show the Garmin bar button, the readouts the dark display
+  face, OUTSIDE the aircraft folder.
+
+**Pilot views (from the seat view the sim starts in)**
+- [ ] SEAT: about half a second of the outside view, then the regular seat view; SEAT lights, VIEW shows
+  PILOT, VIEW NO 4; every other view key is dark.
+- [ ] DISPLAYS (looking down at the three small displays, VIEW NO 0), LOW (a little lower, the throttle in
+  sight, 1), PANEL (leaning forward at the panel, no window in sight, 2): each with the flash, its own light
+  and its VIEW NO.
+- [ ] From SEAT press SEAT again: the view stays SEAT (record what it does).
+- [ ] The controller's view reset (R3 on the Xbox controller, if you use it): the camera goes to option 1 and
+  LOW lights, not SEAT. Record which option it gives.
+
+**Instrument views**
+- [ ] MFD L (0), MFD R (1), PANEL WIDE (2), AP (3), THROTTLE (4), START (5), OVERHEAD (6), HOBBS (8): each
+  from the seat and each from another instrument view (MFD L then AP, AP then MFD L): the view the title
+  names, VIEW shows INSTR, VIEW NO the number, only that key lit.
+- [ ] From an instrument view press a pilot key (AP then SEAT): SEAT's view, SEAT lit.
+
+**Outside page**
+- [ ] From the cockpit: OUTSIDE, then LEFT: the external left side view, LEFT lit, CAMERA CHASE, VIEW QV EXT,
+  VIEW NO 0, no cockpit flash. Then NOSE (2,2), RIGHT, TOP, R FRONT, L FRONT, R REAR, L REAR: each its view
+  and light (options 1 to 7).
+- [ ] Rows 3 and 4, the environment views: TAIL CAM, WING, GEAR, NOSE (3,4), NOSE CL, L FRONT 3/4, NOSE LOW,
+  TAIL; OVERHEAD, R REAR 3/4, COCKPIT EXT, AFT VIEW, R SEAT, C SEAT, DOOR, L SEAT: each its view, CAMERA ENV,
+  VIEW VIEW, VIEW NO as the doc's table (0 to 5, 7 to 16), only that key lit.
+- [ ] Environment to quick view (TAIL then LEFT) and quick view to environment (L REAR then TAIL CAM): both
+  hold (environment to quick view was not in the naming pass; if it fails, record it: the fallback is to press
+  COCKPIT or EXTERNAL first).
+- [ ] CHASE from a quick view, from an environment view and from the cockpit: the plain chase camera (after a
+  short cockpit view when outside), CHASE lit, CAMERA CHASE, VIEW OTHER, VIEW NO 0; the quick view keys dark.
+- [ ] Back to VIEWS, then a cockpit key (SEAT) from a quick view and from an environment view: the seat view,
+  SEAT lit (from a quick view untested).
+- [ ] From the fixed camera (CAMERA shows FIXED) and from a cockpit quick view (VIEW shows QUICK; the sim's
+  own view controls): press SEAT and one outside key; record whether each switch holds (both untested).
+
+**Lights follow the sim, guard, odd states**
+- [ ] Change views with the mouse or the sim's own view controls: the matching key lights, the others go dark.
+- [ ] During a cockpit switch (press SEAT from an instrument view): record whether CHASE or another key lights
+  for a moment while the camera passes the chase view (expected; the doc's "The lights").
+- [ ] Press SEAT and at once DISPLAYS (within half a second): DISPLAYS does nothing; `lua.log` has
+  "XL24-VIEWS: press ignored, a view switch is still running"; the camera ends on SEAT. Press two outside keys
+  at once: the same.
+- [ ] In the drone (Shift+X or the sim's camera menu) or a showcase camera: every view key dark (Off image);
+  press SEAT: record what happens (`lua.log` "camera state ..., nothing written" expected).
+- [ ] With no flight loaded (or the sim closed): press SEAT: nothing; no Lua error in `lua.log`.
+
+**Other aircraft (the script is VisionJet only)**
+- [ ] The C172, CJ4 and 737 views pages look and work as before.
+
+**Results to record**
+- [ ] Each step's result, the times of any view that did not hold, the titles that do not fit, which key the
+  R3 reset lights, whether the flicker during a switch is a problem, and every change; the "Verified" cells of
+  the VIEWS-1 mapping rows.
 
 ## Citation CJ4 profile (CJ-1)
 

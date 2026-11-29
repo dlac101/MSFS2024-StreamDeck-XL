@@ -244,7 +244,9 @@ Cockpit, 3 = Chase Plane Drone, ...; in the sim, 2 = cockpit, 3 = external, seen
 
 Both keys read `CAMERA STATE` for their image, so the image shows whether a press really changed the camera.
 Values other than 2 and 3 (4 Fixed On Plane, 5 Environment, 7 Showcase, 8 Drone Plane, SDK-CAMV) are not
-written by any key: untested.
+written by any key: untested. On the VisionJet profile, VIEWS-1 writes state 5 and the view type and option
+through a Lua script ([visionjet-sf50.md](visionjet-sf50.md), "Views and outside views (VIEWS-1)"); this page
+is unchanged.
 
 **Readouts.** `CAMERA` maps these camera states from SDK-CAMV: 2 Cockpit, 3 Chase Plane Drone, 4 Fixed
 On Plane, 5 Environment 6DOF, 7 Showcase, 8 Drone Plane. Any other state shows as its number (SDK-CAMV
@@ -262,8 +264,8 @@ type; SDK-CAMV says the Pilot View options are 1, 2, 4 and 5 (Close, Pilot, Land
 |---|---|---|
 | The view K-events of the first build: `K:VIEW_VIRTUAL_COCKPIT_FORWARD` (was COCKPIT), `K:CHASE_VIEW_TOGGLE` (was EXTERNAL), `K:PREV_SUB_VIEW`, `K:NEXT_SUB_VIEW`, `K:VIEW_RESET` | Sent by the plugin, ignored by MSFS 2024 (sim test 2026-11-11). | SDK-VCE; views sim test 2026-11-11 |
 | `K:VIEW_MODE`, `K:VIEW_MODE_REV` (categories), `K:ZOOM_MINUS`, `K:ZOOM_PLUS`, `K:VIEW_PREVIOUS_TOGGLE` (last view), `K:VIEW_CAMERA_SELECT_0`, `K:VIEW_CAMERA_SELECT_1`, `K:VIEW_CAMERA_SELECT_2`, `K:VIEW_CAMERA_SELECT_3`, `K:VIEW_CAMERA_SELECT_4`, `K:VIEW_CAMERA_SELECT_5`, `K:VIEW_CAMERA_SELECT_6`, `K:VIEW_CAMERA_SELECT_7`, `K:VIEW_CAMERA_SELECT_8`, `K:VIEW_CAMERA_SELECT_9` (custom cameras); `K:VIEW_COCKPIT_FORWARD` (was COCKPIT's fallback) | Not tested, left out with the K-event view family. | SDK-VCE; views sim test 2026-11-11 |
-| Pilot view options (Close, Pilot, Landing, Copilot), instrument views by number | No K-event selects them. The SDK documents writing `CAMERA VIEW TYPE AND INDEX` (settable) for this; an A-Var write is allowed on this page but this one is not built or tested: a later unit. | SDK-CAMV |
-| Drone, showcase, fixed cameras directly | Only by writing other `CAMERA STATE` values (settable; untested): a later unit. | SDK-CAMV |
+| Pilot view options (Close, Pilot, Landing, Copilot), instrument views by number | No K-event selects them. The SDK documents writing `CAMERA VIEW TYPE AND INDEX` (settable) for this; an A-Var write is allowed on this page but this one is not built or tested: a later unit. On the VisionJet: built in VIEWS-1 (pilot, instrument, external quick and environment views); drone and showcase states revert there ([visionjet-sf50.md](visionjet-sf50.md)). | SDK-CAMV |
+| Drone, showcase, fixed cameras directly | Only by writing other `CAMERA STATE` values (settable; untested): a later unit. On the VisionJet (VIEWS-1): no key either; a write of the drone or showcase state reverts there, and the fixed camera is not named ([visionjet-sf50.md](visionjet-sf50.md)). | SDK-CAMV |
 | Look left / right / rear (`K:VIEW_LEFT`, `K:VIEW_RIGHT`, `K:VIEW_REAR`, ...) | Listed and not marked obsolete ("Sets view direction to the left." etc.). Never on the page and not tested; they are K-events of the view family that MSFS 2024 ignored (views sim test 2026-11-11). | SDK-VCE |
 | `K:CHASE_VIEW`, `K:CHASE_VIEW_NEXT`, `K:CHASE_VIEW_PREV`, `K:VIEW_TYPE`, `K:VIEW_TYPE_REV`, `K:TOGGLE_PADLOCK` | Marked "Deprecated, do not use". | SDK-VCE |
 

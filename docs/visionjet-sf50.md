@@ -1,16 +1,17 @@
 # VisionJet SF50 profile (MSFS 2024 default Cirrus Vision SF50)
 
-**Status: generated (V-1 to V-3, V-UX, V-PAD, V-AT, V-AT2), not yet sim-tested except the two A/T keys; 14
-pages, 195 keys.** The profile `MSFS2024 VisionJet` is built by the generator; only its A/T keys (main 1,4
-and autopilot 2,8) have a passed sim test. A/T was reported as not working in the SF50 on 2026-11-25; V-AT
-changed its command, and V-AT2 its light's read after a retest on the ground on 2026-11-26; after the import
-of the V-AT2 profile the user's hand test of 2026-11-26 passed on the ground and in flight (V-AT3; which of
-the two keys was pressed and which speed mode was on are not stated; "Open points of the A/T keys (V-AT)").
-The other keys' rows are recorded as "Unverified" in [aircraft-mappings.md](aircraft-mappings.md) ("Cirrus
-Vision SF50 (MSFS 2024 default, V-1)", "(MSFS 2024 default, V-2)", "(MSFS 2024 default, V-3)" and "(MSFS 2024
-default, V-UX)") until the checks in [tests/manual-checklist.md](../tests/manual-checklist.md), sections
-"VisionJet SF50 profile (V-1)", "VisionJet SF50 profile (V-2)", "VisionJet SF50 profile (V-3)" and "VisionJet
-SF50 profile (V-UX)", pass.
+**Status: generated (V-1 to V-3, V-UX, V-PAD, V-AT, V-AT2, VIEWS-1), not yet sim-tested except the two A/T
+keys; 15 pages, 236 keys.** The profile `MSFS2024 VisionJet` is built by the generator; only its A/T keys
+(main 1,4 and autopilot 2,8) have a passed sim test. A/T was reported as not working in the SF50 on
+2026-11-25; V-AT changed its command, and V-AT2 its light's read after a retest on the ground on 2026-11-26;
+after the import of the V-AT2 profile the user's hand test of 2026-11-26 passed on the ground and in flight
+(V-AT3; which of the two keys was pressed and which speed mode was on are not stated; "Open points of the A/T
+keys (V-AT)"). The other keys' rows are recorded as "Unverified" in
+[aircraft-mappings.md](aircraft-mappings.md) ("Cirrus Vision SF50 (MSFS 2024 default, V-1)", "(MSFS 2024
+default, V-2)", "(MSFS 2024 default, V-3)", "(MSFS 2024 default, V-UX)" and "(MSFS 2024 default, VIEWS-1)")
+until the checks in [tests/manual-checklist.md](../tests/manual-checklist.md), sections "VisionJet SF50
+profile (V-1)", "VisionJet SF50 profile (V-2)", "VisionJet SF50 profile (V-3)", "VisionJet SF50 profile
+(V-UX)" and "VisionJet SF50 profile (VIEWS-1)", pass.
 
 Goal: a first useful profile for the Cirrus Vision SF50 (VisionJet) that comes with MSFS 2024 (folder
 `microsoft_sf50`, presets `sf50_executive`, `sf50_family` and `sf50_complete`; not FlightFX's add-on). Up to
@@ -19,8 +20,9 @@ V-3 it used the C172 G1000 profile's grid and folder positions where the functio
 the function applies"): 12 pages, 146 keys in V-1; V-2 adds the systems and ICE/ENV pages and keys on main,
 trim, autopilot and more: 14 pages, 180 keys; V-3 adds hold to repeat on the step keys and a BARO column on
 radios: 14 pages, 183 keys. Since V-UX the VisionJet has its own main grid, built around the autopilot and the
-autothrottle ("The main page (V-UX)"): 14 pages, 195 keys. Every readout and lit key shows the sim's own
-value; no key assumes its press worked.
+autothrottle ("The main page (V-UX)"): 14 pages, 195 keys. VIEWS-1 adds the views page's view keys and the
+outside page: 15 pages, 236 keys. Every readout and lit key shows the sim's own value; no key assumes its
+press worked.
 
 **Built with the SF50's input event list (track A).** The user loaded the SF50 with PilotsDeck running on
 2026-11-16, and PilotsDeck wrote its `InputEvents.txt`; the copy is
@@ -32,10 +34,11 @@ light (V-2 put RECOG at main 4,2, systems 4,3 since V-UX) and no taxi light (TAX
 Research and the candidate names: [visionjet-g2-research.md](visionjet-g2-research.md). The data file is
 `tools/profilegen/visionjet-sf50.json`; the key tables below are the reference, and
 `python tools/profilegen/check.py tools/profilegen/visionjet-sf50.json` compares the profile with them key by
-key. The sim rate, COM pad and transponder pages call the C172's scripts; since V-PAD the COM pad's script also
-lights the keys ("COM pad: centered text and press feedback"). V-3 adds this
-profile's own script `XL24-SF50.lua` (in the package's `Scripts` folder): it runs hold to repeat ("Hold to
-repeat").
+key. The sim rate, COM pad and transponder pages call the C172's scripts; since V-PAD the COM pad's script
+also lights the keys ("COM pad: centered text and press feedback"). V-3 adds this profile's own script
+`XL24-SF50.lua` (in the package's `Scripts` folder): it runs hold to repeat ("Hold to repeat"). VIEWS-1 adds
+the shared script `XL24-VIEWS.lua` (in the same folder): the view keys of the views and outside pages call it
+to switch the camera and to light ("Views and outside views (VIEWS-1)").
 
 Nothing in this profile uses keyboard bindings, vJoy or anything tied to a controller: the keys send the
 aircraft's own input events (B-vars), standard SimConnect events, G3000 H-events (through the MobiFlight WASM
@@ -150,12 +153,14 @@ of one while its page is empty.
 The main page has no back key. Every child page has its back key at 1,1; at most two folder levels
 ([navigation.md](navigation.md), "MSFS2024 VisionJet pages"). Since V-UX autopilot, radios, systems and compad
 are first-level pages opened from main, and their back keys return to main; checklist is a second-level page
-opened from MORE 1,5, and its back key returns to more.
+opened from MORE 1,5, and its back key returns to more. Since VIEWS-1 outside is a second-level page opened
+from VIEWS 1,8, and its back key returns to views.
 
 | Opened by | Page | Level | Holds |
 |---|---|---|---|
 | main 1,7 `TRIM` | trim | 1 | the C172's current trim page (elevator and rudder trim) without its aileron trim keys (V-2); the trim keys hold to repeat (V-3) |
-| main 1,8 `VIEWS` | views | 1 | the C172's views page, plus MAP at 1,7 (V-UX) |
+| main 1,8 `VIEWS` | views | 1 | the C172's views row 1 and MAP (V-UX); pilot and instrument view keys and the OUTSIDE folder (VIEWS-1) |
+| views 1,8 `OUTSIDE` | outside | 2 | chase, the camera readouts, external quick views and environment cameras (VIEWS-1) |
 | main 2,7 `AUTOPILOT` | autopilot | 1 | the C172's autopilot page with the SF50's changes (G3000, autothrottle); unchanged in V-UX |
 | main 2,8 `RADIOS` | radios | 1 | the C172's radios page with hold to repeat on its step keys, plus a BARO column (V-3); COM1 and CDI from main (V-UX) |
 | main 3,7 `SIM RATE` | simrate | 1 | the C172's sim rate page as it is (`XL24-SIMRATE.lua`) |
@@ -254,10 +259,28 @@ with main BARO's press and long press)
 | **Row 3** | - | MHZ- | KHZ- | MHZ- | KHZ- | MHZ- | KHZ- | BARO- |
 | **Row 4** | - | COM1 | CDI | - | - | MIC1 | MIC2 | - |
 
-The pages views, simrate, vspeeds, compad and xpdr have the C172's layouts (views with MAP at 1,7 since V-UX),
-radios the C172's plus its BARO column and row 4's COM1 and CDI, and trim the C172's without its aileron trim
-keys:
-[phase2-trim-views.md](phase2-trim-views.md), [phase2-sim-rate.md](phase2-sim-rate.md),
+**views** (row 1: the C172's views row with MAP at 1,7, V-UX; OUTSIDE and rows 2 and 3: VIEWS-1)
+
+| | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 | Col 7 | Col 8 |
+|---|---|---|---|---|---|---|---|---|
+| **Row 1** | < back | COCKPIT | EXTERNAL | CAMERA | VIEW | VIEW NO | MAP | OUTSIDE > |
+| **Row 2** | SEAT | DISPLAYS | LOW | PANEL | - | - | - | - |
+| **Row 3** | MFD L | MFD R | PANEL WIDE | AP | THROTTLE | START | OVERHEAD | HOBBS |
+
+Row 4 is empty.
+
+**outside** (VIEWS-1)
+
+| | Col 1 | Col 2 | Col 3 | Col 4 | Col 5 | Col 6 | Col 7 | Col 8 |
+|---|---|---|---|---|---|---|---|---|
+| **Row 1** | < back | - | CHASE | CAMERA | VIEW | VIEW NO | - | - |
+| **Row 2** | LEFT | NOSE | RIGHT | TOP | R FRONT | L FRONT | R REAR | L REAR |
+| **Row 3** | TAIL CAM | WING | GEAR | NOSE | NOSE CL | L FRONT 3/4 | NOSE LOW | TAIL |
+| **Row 4** | OVERHEAD | R REAR 3/4 | COCKPIT EXT | AFT VIEW | R SEAT | C SEAT | DOOR | L SEAT |
+
+The pages simrate, vspeeds, compad and xpdr have the C172's layouts, views keeps the C172's row 1 (with MAP at
+1,7 since V-UX), radios the C172's plus its BARO column and row 4's COM1 and CDI, and trim the C172's without
+its aileron trim keys: [phase2-trim-views.md](phase2-trim-views.md), [phase2-sim-rate.md](phase2-sim-rate.md),
 [phase2-g1000-vspeeds.md](phase2-g1000-vspeeds.md), [phase2-com1-pad.md](phase2-com1-pad.md),
 [phase3-transponder.md](phase3-transponder.md) and [phase3-radios.md](phase3-radios.md).
 
@@ -353,8 +376,9 @@ at most 8 s per hold ("Hold to repeat").
 
 ## Key table: views
 
-The C172's views page ([phase2-trim-views.md](phase2-trim-views.md)); rows as that doc's "Key table: views",
-plus MAP at 1,7, moved from the main page (V-UX).
+Row 1 is the C172's views row ([phase2-trim-views.md](phase2-trim-views.md)); rows as that doc's "Key table:
+views", plus MAP at 1,7, moved from the main page (V-UX). 1,8 `OUTSIDE` and rows 2 and 3 are VIEWS-1: each
+view key's command and light are Lua functions of `XL24-VIEWS.lua` ("Views and outside views (VIEWS-1)").
 
 | Pos | Title | Action | Template | Command [source] | Read [source] | Display |
 |---|---|---|---|---|---|---|
@@ -365,23 +389,23 @@ plus MAP at 1,7, moved from the main page (V-UX).
 | 1,5 | `VIEW` | Display Value | T3 | none | `(A:CAMERA VIEW TYPE AND INDEX:0, Enum)` [SDK-CAMV, SDK-UNITS] | Mappings `0=OTHER:1=PILOT:2=INSTR:3=QUICK:4=QV EXT:5=VIEW` |
 | 1,6 | `VIEW NO` | Display Value | T3 | none | `(A:CAMERA VIEW TYPE AND INDEX:1, number)` [SDK-CAMV, SDK-UNITS] | Format `1.0` |
 | 1,7 | `MAP` | Simple Button | T5 | `K:FLIGHT_MAP` [SDK-MISCE] | none (a sim window has no state) | fixed image |
-| 1,8 |  | Empty |  |  |  |  |
-| 2,1 |  | Empty |  |  |  |  |
-| 2,2 |  | Empty |  |  |  |  |
-| 2,3 |  | Empty |  |  |  |  |
-| 2,4 |  | Empty |  |  |  |  |
+| 1,8 | `OUTSIDE` | Folder | (Stream Deck) | Opens the child page **outside** | none | Folder; the page's keys: "Key table: outside" below |
+| 2,1 | `SEAT` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(1,4)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,1,4)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,2 | `DISPLAYS` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(1,0)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,1,0)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,3 | `LOW` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(1,1)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,1,1)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,4 | `PANEL` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(1,2)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,1,2)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
 | 2,5 |  | Empty |  |  |  |  |
 | 2,6 |  | Empty |  |  |  |  |
 | 2,7 |  | Empty |  |  |  |  |
 | 2,8 |  | Empty |  |  |  |  |
-| 3,1 |  | Empty |  |  |  |  |
-| 3,2 |  | Empty |  |  |  |  |
-| 3,3 |  | Empty |  |  |  |  |
-| 3,4 |  | Empty |  |  |  |  |
-| 3,5 |  | Empty |  |  |  |  |
-| 3,6 |  | Empty |  |  |  |  |
-| 3,7 |  | Empty |  |  |  |  |
-| 3,8 |  | Empty |  |  |  |  |
+| 3,1 | `MFD L` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,0)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,0)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,2 | `MFD R` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,1)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,1)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,3 | `PANEL WIDE` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,2)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,2)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,4 | `AP` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,3)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,3)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,5 | `THROTTLE` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,4)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,4)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,6 | `START` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,5)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,5)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,7 | `OVERHEAD` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,6)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,6)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,8 | `HOBBS` | Dynamic Button | T6L | `lua:XL24-VIEWS:VIEW(2,8)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(2,2,8)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
 | 4,1 |  | Empty |  |  |  |  |
 | 4,2 |  | Empty |  |  |  |  |
 | 4,3 |  | Empty |  |  |  |  |
@@ -390,6 +414,47 @@ plus MAP at 1,7, moved from the main page (V-UX).
 | 4,6 |  | Empty |  |  |  |  |
 | 4,7 |  | Empty |  |  |  |  |
 | 4,8 |  | Empty |  |  |  |  |
+
+## Key table: outside
+
+VIEWS-1: the plain chase camera, the views page's camera readouts, the external quick views (row 2) and the
+environment cameras (rows 3 and 4). The readouts at 1,4 to 1,6 are copies of views 1,4 to 1,6. Every other key
+is a T6L key of `XL24-VIEWS.lua` ("Views and outside views (VIEWS-1)").
+
+| Pos | Title | Action | Template | Command [source] | Read [source] | Display |
+|---|---|---|---|---|---|---|
+| 1,1 |  | Back | (Stream Deck) | Returns to the views page | none | Back key |
+| 1,2 |  | Empty |  |  |  |  |
+| 1,3 | `CHASE` | Dynamic Button | T6L | `lua:XL24-VIEWS:CHASE(3)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,0,0)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 1,4 | `CAMERA` | Display Value | T3 | none | `(A:CAMERA STATE, Enum)` [SDK-CAMV, SDK-UNITS] | Mappings `2=COCKPIT:3=CHASE:4=FIXED:5=ENV:7=SHOWCASE:8=DRONE` |
+| 1,5 | `VIEW` | Display Value | T3 | none | `(A:CAMERA VIEW TYPE AND INDEX:0, Enum)` [SDK-CAMV, SDK-UNITS] | Mappings `0=OTHER:1=PILOT:2=INSTR:3=QUICK:4=QV EXT:5=VIEW` |
+| 1,6 | `VIEW NO` | Display Value | T3 | none | `(A:CAMERA VIEW TYPE AND INDEX:1, number)` [SDK-CAMV, SDK-UNITS] | Format `1.0` |
+| 1,7 |  | Empty |  |  |  |  |
+| 1,8 |  | Empty |  |  |  |  |
+| 2,1 | `LEFT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,0)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,0)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,2 | `NOSE` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,1)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,1)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,3 | `RIGHT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,2)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,2)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,4 | `TOP` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,3)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,3)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,5 | `R FRONT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,4)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,4)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,6 | `L FRONT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,5)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,5)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,7 | `R REAR` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,6)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,6)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 2,8 | `L REAR` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(3,4,7)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(3,4,7)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,1 | `TAIL CAM` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,0)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,0)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,2 | `WING` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,1)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,1)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,3 | `GEAR` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,2)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,2)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,4 | `NOSE` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,3)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,3)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,5 | `NOSE CL` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,4)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,4)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,6 | `L FRONT 3/4` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,5)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,5)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,7 | `NOSE LOW` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,7)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,7)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 3,8 | `TAIL` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,8)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,8)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,1 | `OVERHEAD` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,9)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,9)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,2 | `R REAR 3/4` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,10)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,10)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,3 | `COCKPIT EXT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,16)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,16)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,4 | `AFT VIEW` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,11)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,11)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,5 | `R SEAT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,12)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,12)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,6 | `C SEAT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,13)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,13)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,7 | `DOOR` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,14)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,14)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
+| 4,8 | `L SEAT` | Dynamic Button | T6L | `lua:XL24-VIEWS:OUT(5,5,15)` [README-LUA 2.1.1 LUAFUNC; SDK-CAMV] | `lua:XL24-VIEWS:IS(5,5,15)` [README-LUA 2.1.1, 3.5] | On/Off image: On `1`, Off `0` |
 
 ## Key table: more
 
@@ -876,6 +941,8 @@ four ECS knobs (no write: V-2 A-7).
   pressure, 29.92 inHg (`K:BAROMETRIC_STD_PRESSURE`, V-2), as main 3,6 did. BARO is not a Hold Switch key, so
   it can have a long press.
 - **Views page, MAP (V-UX, from main 3,4):** opens and closes the sim's map window.
+- **Views page, rows 2 and 3, and the outside page (VIEWS-1):** camera view keys, CHASE and the camera
+  readouts ("Views and outside views (VIEWS-1)").
 - **Autopilot page:** the C172's mode keys, steps and readouts, plus the SF50's: VNV (the SF50's VNAV input
   event, lit from the VNAV button L-Var), A/T (the SF50's autothrottle arm input event since V-AT, lit from
   that input event since V-AT2, as main 1,4; it arms and disarms the autothrottle and its light follows, on
@@ -989,6 +1056,11 @@ the code n. The new BARO+ and BARO- send the standard baro events; the SF50's ow
 | 25, 26 | trim 2,2 `TRIM UP`, 4,2 `TRIM DN` | `K:ELEV_TRIM_UP`, `K:ELEV_TRIM_DN` (SDK-FCE) |
 | 27, 28 | trim 3,6 `RUD L`, 3,8 `RUD R` | `K:RUDDER_TRIM_LEFT`, `K:RUDDER_TRIM_RIGHT` (SDK-FCE) |
 
+VIEWS-1's view keys and CHASE write the camera SimVars `CAMERA STATE`, `CAMERA VIEW TYPE AND INDEX:0` and
+`:1`, which the SDK marks settable (SDK-CAMV), through the Lua functions of `XL24-VIEWS.lua` (README-LUA 2.1.1
+LUAFUNC, 3.5.1): the script writes them with `SimWrite`; they send no K-event and no input event ("Views and
+outside views (VIEWS-1)").
+
 ## Hold to repeat
 
 V-3, at the user's request: the step keys repeat while held, so a long bug, frequency or trim change is one
@@ -1044,6 +1116,118 @@ about 8.6 s. These are working values (V-3 A-4): if the repeat is too slow or to
 that sends the repeats while an internal variable says a key is held; else no repeat and a long press that
 sends a five-step burst ("Fallbacks").
 
+## Views and outside views (VIEWS-1)
+
+VIEWS-1 adds camera view keys: four pilot views and eight instrument views on the views page (rows 2 and 3),
+and on the new second-level page outside (opened by views 1,8 `OUTSIDE`) the plain chase camera (CHASE at
+1,3), the three camera readouts of the views page (1,4 to 1,6), eight external quick views (row 2) and sixteen
+environment cameras (rows 3 and 4). The user named each view in the sim while a test script stepped through
+them (VIEWS-CAP, 2026-11-28); each title says what the user saw, and the table says it in short. The capture,
+write tests and naming pass show what the camera variables did; they are not a test of these keys, which are
+not yet sim-tested.
+
+| Key | State / type / option | Shows |
+|---|---|---|
+| views 2,1 `SEAT` | 2/1/4 | the regular pilot seat view |
+| views 2,2 `DISPLAYS` | 2/1/0 | from the pilot seat, looking down at the three small displays |
+| views 2,3 `LOW` | 2/1/1 | as DISPLAYS, a little lower, with the throttle in sight |
+| views 2,4 `PANEL` | 2/1/2 | leaning forward at the whole panel and its switches, no window in sight |
+| views 3,1 `MFD L` | 2/2/0 | the upper left display |
+| views 3,2 `MFD R` | 2/2/1 | the upper right display |
+| views 3,3 `PANEL WIDE` | 2/2/2 | the whole panel from the middle, with the autopilot |
+| views 3,4 `AP` | 2/2/3 | the autopilot panel, close |
+| views 3,5 `THROTTLE` | 2/2/4 | the throttle, close |
+| views 3,6 `START` | 2/2/5 | the engine run knob and the start/stop button |
+| views 3,7 `OVERHEAD` | 2/2/6 | the overhead panel |
+| views 3,8 `HOBBS` | 2/2/8 | the on/auto/off switch and the hour meter |
+| outside 1,3 `CHASE` | 3/0/0 | the plain chase (external) camera |
+| outside 2,1 `LEFT` | 3/4/0 | from outside on the left, looking at the aircraft |
+| outside 2,2 `NOSE` | 3/4/1 | looking back at the nose |
+| outside 2,3 `RIGHT` | 3/4/2 | the right side |
+| outside 2,4 `TOP` | 3/4/3 | from above |
+| outside 2,5 `R FRONT` | 3/4/4 | from the right front, at an angle |
+| outside 2,6 `L FRONT` | 3/4/5 | from the left front, at an angle |
+| outside 2,7 `R REAR` | 3/4/6 | from the right rear, at an angle |
+| outside 2,8 `L REAR` | 3/4/7 | from the left rear, at an angle |
+| outside 3,1 `TAIL CAM` | 5/5/0 | a camera on the tail, looking forward |
+| outside 3,2 `WING` | 5/5/1 | the left wing |
+| outside 3,3 `GEAR` | 5/5/2 | from under the tail, looking forward at the gear |
+| outside 3,4 `NOSE` | 5/5/3 | the nose, close |
+| outside 3,5 `NOSE CL` | 5/5/4 | the nose, closer still |
+| outside 3,6 `L FRONT 3/4` | 5/5/5 | from the left front, at an angle |
+| outside 3,7 `NOSE LOW` | 5/5/7 | the nose from a low angle |
+| outside 3,8 `TAIL` | 5/5/8 | the tail, close |
+| outside 4,1 `OVERHEAD` | 5/5/9 | from above, close |
+| outside 4,2 `R REAR 3/4` | 5/5/10 | from the right rear, at an angle |
+| outside 4,3 `COCKPIT EXT` | 5/5/16 | from outside on the left, close, looking at the cockpit |
+| outside 4,4 `AFT VIEW` | 5/5/11 | in the cabin, looking back at the rear seats |
+| outside 4,5 `R SEAT` | 5/5/12 | from the right rear seat |
+| outside 4,6 `C SEAT` | 5/5/13 | from the middle of the rear row, looking forward |
+| outside 4,7 `DOOR` | 5/5/14 | from the middle of the rear row, looking at the cabin door |
+| outside 4,8 `L SEAT` | 5/5/15 | from the left rear seat, looking forward |
+
+The views are state / type / option: `CAMERA STATE` (2 cockpit, 3 chase, 5 environment), `CAMERA VIEW TYPE AND
+INDEX:0` (1 pilot, 2 instrument, 4 external quick view, 5 environment view) and `CAMERA VIEW TYPE AND
+INDEX:1`, the option (SDK-CAMV). The readouts CAMERA, VIEW and VIEW NO show the three.
+
+**How a cockpit key switches.** `VIEW(t, n)` writes state 3 (the chase camera), waits 0.5 s, writes state 2
+(the cockpit), waits 0.3 s, writes the view type t, waits 0.1 s and writes the option n. Why the detour: in
+the write tests the sim undid an option change within the same view type, and a second type write 0.3 s or
+1.5 s after a first one did not hold; leaving the chase camera sets the type to 0, so the type write after the
+detour is always a change and the option holds (VIEWS-CAP: write tests 20:48 to 21:10, naming pass steps 1 to
+15). The cost is a **flash**: about half a second of the external view on every cockpit key, also from
+another cockpit view. A press of the key of the view already shown runs the same steps (not tested).
+
+**How an outside key switches.** `OUT(s, t, n)` writes the state s (3 for an external quick view, 5 for an
+environment camera), waits 0.5 s, writes the type t (4 or 5), waits 0.1 s and writes the option n; there is no
+flash between outside views. In the naming pass these steps held from the cockpit to a quick view, between
+quick views, from a quick view to an environment camera and between environment cameras (VIEWS-CAP steps 16 to
+40, 21:45:46.7 to 21:56:45.7), and from the cockpit to an environment camera (21:37:58.8); a cockpit step from
+an environment camera held too (21:57:17.1). From an environment camera to a quick view was not in the pass.
+**CHASE** (`CHASE(3)`) goes by way of the cockpit when the camera is not there: state 2, a wait of 0.5 s, then
+state 3, the plain chase camera, as EXTERNAL gives it from the cockpit; from the cockpit it writes 3 at once.
+So from an outside view it shows the cockpit for a moment. It is a script key, not a copy of EXTERNAL:
+EXTERNAL toggles 3 to 2, so from a quick view (also state 3) it would go to the cockpit, and its light (state
+3) would be lit in every quick view (VIEWS-1 A-5).
+
+**The lights.** Each view key and CHASE is lit only when the camera state, view type and option all match its
+view (`IS(s, t, n)`; CHASE `IS(3,0,0)`, the plain chase camera only). PilotsDeck runs it about every 50 ms
+(README-LUA 3.5) and it reads the sim's values, so a view changed with the mouse, a controller or the sim's
+own view controls lights its key too, and every view key is dark (its Off image) in any other view, also in
+the drone, a showcase or a fixed camera. During a switch a view passed on the way may light its key for a
+moment: CHASE lights during the half second of the chase camera of every cockpit switch (VIEWS-1 A-6).
+
+**The guard.** One switch at a time, for all switching keys (VIEW, OUT and CHASE): the camera is one shared
+state, and in the write tests presses that overlapped mixed their writes (VIEWS-CAP, 21:03:30 to 21:03:48). A
+press while a switch runs (about 0.9 s for a cockpit key, 0.6 s for an outside key) does nothing, and
+`lua.log` says "XL24-VIEWS: press ignored, a view switch is still running". The flag is reset after every
+switch, also after a Lua error; a reload of the script resets it too (README-LUA 3.5). Not yet tested: the
+naming pass's test script had a flag of the same kind, but no press came while a step ran.
+
+**Unexpected camera states.** The script writes only when the camera is in the cockpit, chase, fixed or
+environment state (2 to 5). In any other state (no flight loaded, the loading screen or a menu, state 29 in
+the capture; a showcase, 7; the drone, 8) it writes nothing and `lua.log` says "XL24-VIEWS: camera state
+<n>, nothing written". A command with values that no key uses writes nothing either. From the fixed camera
+(state 4), from a cockpit quick view (type 3), from an environment camera to a quick view and from an
+external quick view to a cockpit view the steps are the same but untested (VIEWS-1 A-4): if one fails in the
+hand test, press COCKPIT or EXTERNAL first ("Fallbacks").
+
+**R3 and the controllers.** The Xbox controller's view reset (R3) returned the camera to pilot option 1 in
+the capture (21:02:32.9), so after it LOW lights, not SEAT: option 4 is the regular seat view, and options 1,
+3 and 4 look alike to the user (VIEWS-1 A-14; if SEAT turns out not to be the regular seat view, SEAT and LOW
+swap their options, "Fallbacks"). Nothing depends on the controller: the keys write and read only the camera
+SimVars, so they work the same with the Xbox Elite controller and the T.16000M + TWCS.
+
+**Left out, and why** (one line each in "Not on these pages, and why"): pilot option 3 (it looks like the seat
+view; option 4 is SEAT), pilot options 5 and 6 (not views: the sim set option 5 to 4, and the capture reads
+option 6 the same way), instrument option 7 (judged of no use in this aircraft), environment option 6 (the
+same picture as option 5), the cockpit quick
+views (type 3, not named), the drone and showcase cameras (a state write of 8 or 7 reverts at once) and the
+fixed camera (state 4, not named).
+
+**Other aircraft.** Only this profile calls `XL24-VIEWS.lua`. The views pages of the C172, the CJ4 and the
+737 MAX 8 are unchanged until each aircraft has its own naming pass.
+
 ## Guarded keys
 
 - **GEAR** and **TOGA** are readouts: the gear lever, the emergency gear drop and the throttle's TOGA button
@@ -1079,7 +1263,7 @@ real saved key with only the listed fields changed (the generator does this).
 |---|---|---|
 | T1 B-Var switch | Dynamic Button, the Phase 1 BAT key (`p1:0,0`): Command Address and Value Address a `B:` input event, On `1` / Off `0`, Special State on | systems 3,2, 4,2, 4,4, 4,5, 4,7 and main 3,6 (main 1,1, 4,1, 4,3, 4,4, 4,6 until V-UX); autopilot 1,8 and main 3,5 (Value Address the L-Var); V-2: systems 3,3 (Value Address the brake SimVar), 4,3 (main 1,4, 4,2 until V-UX); iceenv 1,5, 1,7, 3,5 to 3,7 |
 | T2 K-event mode | Dynamic Button, the Phase 1 AP key (`p1:3,0`): Command Address a `K:` event, Value Address a SimVar | main 1,1 to 1,3, 1,5, 1,6, 2,5, 4,5 (main 1,4 until V-AT); systems 4,6 (main row 2 and 4,5 until V-UX); autopilot 2,7 (V-2), 3,7 and the C172's mode keys (autopilot 2,8 until V-AT) |
-| T3 Display Value | the Phase 1 RPM key (`p1:2,0`): Value Address, Format, Mappings; command none or a press command | main 2,6, 3,1 to 3,3; systems 3,4, 3,5; radios 4,3 (main 1,2, 1,5, 1,6, 3,2, 3,5, 3,6 until V-UX); autopilot 3,2, 3,3, 3,8, 4,8; engine; V-2: systems 1,6, 1,8, 2,3; iceenv row 2; V-3: radios 1,8 (since V-UX with main BARO's press and long press) |
+| T3 Display Value | the Phase 1 RPM key (`p1:2,0`): Value Address, Format, Mappings; command none or a press command | main 2,6, 3,1 to 3,3; systems 3,4, 3,5; radios 4,3 (main 1,2, 1,5, 1,6, 3,2, 3,5, 3,6 until V-UX); autopilot 3,2, 3,3, 3,8, 4,8; engine; V-2: systems 1,6, 1,8, 2,3; iceenv row 2; V-3: radios 1,8 (since V-UX with main BARO's press and long press); VIEWS-1: outside 1,4 to 1,6 (copies of views 1,4 to 1,6) |
 | T4 COM Radio | `com_radio` (templates.json) | radios 4,2 (main 3,1 until V-UX) and the copied pages' radio keys |
 | T5 Simple Button | `simple_button` with the AP key's states | main 4,6, views 1,7 (main 3,3, 3,4 until V-UX; until V-3 also the autopilot, radios and trim step keys, now H1) |
 | T8L lit pad key (V-PAD) | Dynamic Button, the Phase 1 AP key (`p1:3,0`): command type Lua Function (14), Value Address `X:XL24_COMPAD_LIT_<key>`, Background `Images/Switch.png`, Image Mapping on (`UseImageMapping`, `ImageMap` `0=Images/None.png:1=Images/XL24-PadLit.png`; README 2.2.2), title alignment middle; CLR and ENT with long press as T8 of [phase2-com1-pad.md](phase2-com1-pad.md) | compad: the digits, CLR and ENT |
@@ -1088,12 +1272,14 @@ real saved key with only the listed fields changed (the generator does this).
 | G1 guard (V-2) | as T1-set, plus a long press: Long Press on, Second Command type B-Var (13), the same `B:` address, Long On `0` / Off `0` (`SwitchOnStateLong` / `SwitchOffStateLong`, PD-LONG), so a long press writes 0 | systems 4,8 (main 4,7 until V-UX); systems 1,2 to 1,4; iceenv 1,2 to 1,4, 3,2 |
 | T3 with a B-var read (V-2) | as T3, with "Run as Command" unchecked (saved `DoNotRequestBvar: false`, the A32NX NAV LOGO form) so the B-var is read as a value | systems 2,2, 2,4; iceenv 3,3, 3,4, row 4 |
 | T9 Display Gauge | `display_gauge` (templates.json) | trim 3,4 (elevator, vertical), 3,7 (rudder, horizontal, center line) |
+| T6L Lua view key (VIEWS-1) | Dynamic Button, the saved EXTERNAL key (`avar_dynamic_button`): command type Lua Function (14), Command `lua:XL24-VIEWS:VIEW(t,n)`, `lua:XL24-VIEWS:OUT(s,t,n)` or `lua:XL24-VIEWS:CHASE(3)`, the command's On value empty (the plugin sends no value with a Lua Function and ignores its return value, README-LUA 2.1.1), Value Address `lua:XL24-VIEWS:IS(s,t,n)`, On `1` / Off `0`, the template's On/Off images | views 2,1 to 2,4, 3,1 to 3,8; outside 1,3, rows 2 to 4 |
 
 The copied pages keep every kind and field of their C172 keys (their docs, "What each key holds"; since V-PAD
-not the COM pad's digit, CLR and ENT keys, which are T8L), including the views page's A-Var writes to
-`CAMERA STATE` and the transponder's to `TRANSPONDER STATE:1` (V-1 A-14), the trim gauge and the Lua Function
-keys. Title sizes follow [navigation.md](navigation.md), "Rules", except that the two A/T keys keep 14, as
-before V-AT and as the mode keys beside them (the T1 template gives 15).
+not the COM pad's digit, CLR and ENT keys, which are T8L; since VIEWS-1 the views page keeps only its row 1
+from the C172), including the views page's A-Var writes to `CAMERA STATE` and the transponder's to
+`TRANSPONDER STATE:1` (V-1 A-14), the trim gauge and the Lua Function keys. Title sizes follow
+[navigation.md](navigation.md), "Rules", except that the two A/T keys keep 14, as before V-AT and as the mode
+keys beside them (the T1 template gives 15).
 
 ## Profile Manager mapping
 
@@ -1171,6 +1357,20 @@ A-1), because the values they take are not known yet (sim checks first):
   2.1.2: the On value at key down, the Off value at key up).
 - **Battery amps** (systems 1,7): which battery index the SF50's switches drive is open (V-2 A-3).
 
+VIEWS-1 left out these camera views (VIEWS-CAP):
+
+- **Pilot option 3:** it looks like the regular seat view to the user, as options 1 and 4 do; option 4 is
+  SEAT and option 1 LOW.
+- **Pilot options 5 and 6:** not views: each try of option 5 ended at option 4 (three in the naming pass,
+  21:36:40.8, 21:37:48.4 and 21:41:40.9, and a write test at 21:58:32.5, where 5 showed for under 0.1 s); the
+  capture reads this as the sim setting any pilot option above 4 to 4, so option 6 is left out with it,
+  though the camera's count for the pilot type reads 6.
+- **Instrument option 7:** a close view low in the cockpit, judged of no use in this aircraft.
+- **Environment option 6:** the same picture as option 5 (`L FRONT 3/4`).
+- **The cockpit quick views** (type 3): not named in the naming pass.
+- **The drone and showcase cameras:** a write of state 8 or 7 went back to the cockpit at once.
+- **The fixed camera** (state 4): not named; the CAMERA readout shows `FIXED` when the sim is in it.
+
 Never on these pages:
 
 - **PFD and MFD softkey pages** (MORE 1,2 and 1,3 stay empty): IE-SF50 lists softkeys only on the GTCs; the
@@ -1224,6 +1424,14 @@ aircraft-mappings.md says "does not work".
 | COM pad press feedback, fast presses (V-PAD) | A fast next press is late or lost: a wait in the script (the end of a light, or the reads after ENT) holds it up | The script without these waits (a lit key stays lit until the next accepted press; ENT then turns green only if the sim has the frequency at once), or a global script (`Scripts/global/`, `RunInterval`) that reads COM1 and puts the keys out (not built). T8 keys alone do not help: the script would still wait | PD-PAD; PD-HOLD |
 | COM pad press feedback (V-PAD) | A key stays green, or a key shows the wait image | The keys go back to T8 Simple Buttons (no light), title still centered; the script's LIT writes do no harm without keys that read them. For the wait image: copy `Images/XL24-PadLit.png` into the plugin's Images folder | PD-PAD |
 | COM pad ENT light (V-PAD) | ENT never turns green though COM1 shows the frequency | The script's `TOLERANCE` and `READBACK_MS` values after a look at `lua.log` ("did not read back") | PD-PAD |
+| View keys and CHASE (VIEWS-1) | They do nothing and stay dark: `XL24-VIEWS.lua` is missing | Install it ([package.md](package.md), "Install"), or copy it into the plugin's `Scripts` folder | README-LUA 3.5 |
+| A view key (VIEWS-1) | Its view does not hold | Its mappings row says "does not work" and the key becomes Empty in a repair; COCKPIT, EXTERNAL and the readouts stay | VIEWS-CAP |
+| A view key from the fixed camera, a cockpit quick view or an environment camera (VIEWS-1 A-4) | It works only from the cockpit | Press COCKPIT (or EXTERNAL) first; this doc and the checklist then say so | VIEWS-CAP |
+| CHASE (VIEWS-1 A-5) | From a quick view it does not reach the plain chase camera | CHASE becomes a copy of EXTERNAL (`$2,=3<`, light On `3` / Off `2`) and the script loses `CHASE` | VIEWS-CAP |
+| SEAT and LOW (VIEWS-1 A-14) | SEAT is not the regular seat view | SEAT and LOW swap their options in the data, the mappings rows and the checklist | VIEWS-CAP |
+| View key lights during a switch (VIEWS-1 A-6) | The flicker of a passing view is unwanted | `IS` returns 0 while a switch runs (a one-line script change, untested) | |
+| View key lights (VIEWS-1) | Every view key and CHASE stays dark although CAMERA, VIEW and VIEW NO show its view | The light address `IS(s,t,n)` has three arguments; only a two-argument light function has lit a key as a Value address (VIEWS-CAP): split `IS` into two-argument light functions, one per camera state, in the script, the data, the key tables and the mappings rows | VIEWS-CAP |
+| View key titles (VIEWS-1 A-7) | A title is cut or too small | `PNL WIDE`, `R RR 3/4`, `L FR 3/4`, `CKPT EXT` at 13; an 8-character title that fits at 14 drops its title size | |
 
 Also hand-test items with no fallback yet (V-1 A-15): LVL (SDK only), fuel in gallons, ITT in
 Celsius, IGN under the FADEC, the C172's V-speed SimVars on a jet, and the COM pad on the G3000.
@@ -1255,8 +1463,9 @@ The steps are in the checklist section "VisionJet SF50 profile (V-UX)", block "A
 ## How to test
 
 Run [tests/manual-checklist.md](../tests/manual-checklist.md), sections "VisionJet SF50 profile (V-1)",
-"VisionJet SF50 profile (V-2)", "VisionJet SF50 profile (V-3)", "VisionJet SF50 profile (V-UX)" and
-"VisionJet SF50 profile (V-PAD)" (the sections V-1 to V-3 name the main and MORE positions before V-UX). As on
+"VisionJet SF50 profile (V-2)", "VisionJet SF50 profile (V-3)", "VisionJet SF50 profile (V-UX)", "VisionJet
+SF50 profile (V-PAD)" and "VisionJet SF50 profile (VIEWS-1)" (the sections V-1 to V-3 name the main and MORE
+positions before V-UX). As on
 the other profiles, check both directions: press a key and watch the cockpit, then **work the control in the
 cockpit with the mouse and check that the key follows without a key being pressed.** Never press GEAR or TOGA
 expecting an action (they are readouts). Record which battery BAT moves, the value each B-var reads, the flap
@@ -1277,16 +1486,18 @@ the answers to "Open points of the A/T keys (V-AT)". V-AT2: on the ground first,
 lit after the first press and dark after the second; then the cockpit button with the mouse, A/T DISC and the
 same in flight, and record where the light does not follow. V-AT3: the user's hand test of 2026-11-26 passed
 this on the ground and in flight; still to record: which key, each speed mode, the cockpit button with the
-mouse and A/T DISC.
+mouse and A/T DISC. VIEWS-1: the section "VisionJet SF50 profile (VIEWS-1)" walks every view key from the
+cockpit and from outside, the lights with the sim's own view controls, the guard and the odd camera states;
+record the titles that do not fit and which key the R3 reset lights.
 
 ## When it passes
 
 1. Any change found in the test goes into `tools/profilegen/visionjet-sf50.json` and this doc; then the
    profile is regenerated (not exported from the app) and imported again.
 2. Fill in the "Verified" column of the rows in aircraft-mappings.md ("Cirrus Vision SF50 (MSFS 2024 default,
-   V-1)", "(MSFS 2024 default, V-2)", "(MSFS 2024 default, V-3)" and "(MSFS 2024 default, V-UX)"; V-PAD: also
-   the two V-PAD rows under "Phase 2 COM1 pad") with the date, sim version and SF50 preset, for each function
-   that passed; mark a row "does not work" where a key failed.
+   V-1)", "(MSFS 2024 default, V-2)", "(MSFS 2024 default, V-3)", "(MSFS 2024 default, V-UX)" and "(MSFS 2024
+   default, VIEWS-1)"; V-PAD: also the two V-PAD rows under "Phase 2 COM1 pad") with the date, sim version and
+   SF50 preset, for each function that passed; mark a row "does not work" where a key failed.
 
 ## Sources
 
@@ -1334,6 +1545,9 @@ mouse and A/T DISC.
 | V-3 A-n | The ASSUMPTIONS of V-3, ruled 2026-11-17: A-1 the V-3 / V-4 split, A-2 Hold Switch and a script loop (the step cap and the 20 s limit always end it), A-3 the long press burst fallback, A-4 speed profiles, A-5 the CRS and ALT long presses go (the user's answer), A-6 repeat only on benign steps, A-7 BARO+/- by `KOHLSMAN_INC` / `_DEC`, A-8 FUEL CTL Mappings, A-9 no tool change, A-10 events only, A-11 README, A-12 no aircraft check, A-13 sim answers later as a repair, A-14 weak sources |
 | SCMON-SF50 | A `tools/scmon` capture with the SF50 loaded (2026-11-16, MSFS 2024, version not recorded): a local copy of the tool that also read the SF50's B-vars through PilotsDeck's local API (read only) while the user worked the cockpit controls with the mouse. The values each B-var took are in [aircraft-mappings.md](aircraft-mappings.md), "Cirrus Vision SF50 (MSFS 2024 default, V-2)". With the brake set, `K:PARKING_BRAKES` from the deck moved `BRAKE PARKING POSITION` from 1 to 0 and back to 1 within about 0.1 s while `B:sf50_handling_parking_brake` stayed 1; the cockpit handle moved the B-var between 0 and 1 and the SimVar followed it |
 | SCMON-AT | A capture of a local copy of the read-only monitor `tools/scmon` with two SimVars added (`AUTOPILOT THROTTLE ARM` and `AUTOPILOT MANAGED THROTTLE ACTIVE`) and `B:sf50_autopilot_autothrottle_arm` read through the plugin (read only), 2026-11-26, the SF50 on the ground (parking brake set, released at 22:54:28.0), MSFS 2024, version not recorded: the input event changed between 0 and 1 19 times (22:53:04.8 to 22:55:41.2, monitor clock) and both SimVars stayed 0 the whole time; by the retest's report the cockpit's A/T light came on each time and the A/T key's light (then on the SimVar) never; `AUTOPILOT MASTER` went from 0 to 1 at 22:53:13.6 (cause not known). The 8 retest key commands of PD-LOG5 fall just before the last 8 changes (22:55:28.1 to 22:55:41.2; each 0.1 to 0.5 s after its command; both clocks are the PC's, and the committed monitor polls the input event every 0.5 s). The whole 600 s run (to 23:02:46.8) adds: from 22:56:28.5 the heading moves (the capture has no altitude, so whether the SF50 was still on the ground is not known); `AUTOPILOT MASTER` went back to 0 at 23:01:19.1; the input event changed three more times (to 0 at 23:01:19.5, to 1 at 23:01:48.3, to 0 at 23:01:55.9), with no key command in the plugin log at those times (PD-LOG5); both SimVars stayed 0 to the end |
+| VIEWS-CAP | The camera capture, write tests and naming pass in the SF50 on 2026-11-28 (MSFS 2024, version not recorded): a local copy of the read-only monitor `tools/scmon` that read the camera SimVars, the plugin log of that day, and the user's name for each view, given while a test script on a key stepped through the views. Write tests (20:38 to 21:10): writes of state 4, 5 and 9 held (9 gave 4), 7 and 8 went back to the cockpit at once; an option write alone did not move the view; a type write alone moved to that type with an option the sim chose; a change within the same type was undone; a second type write 0.3 s or 1.5 s after a first did not hold; overlapping presses (21:03:30 to 21:03:48) mixed their writes; the detour by the chase camera held from pilot to pilot, instrument to instrument and pilot to instrument (21:05:16.8 to 21:10:26.4); a light function like `IS` with two arguments (the type and the option; the state fixed at 2) lit the test key on a match; the controller's view reset went to pilot option 1 (21:02:32.9). Naming pass (21:36 to 21:57, steps 1 to 40, the step times in the mappings rows): 39 of the 40 views held; pilot option 5 went back to 4 at each try (21:36:40.8, 21:37:48.4, 21:41:40.9, and a write at 21:58:32.5); the plain chase camera is state 3, type 0, option 0 (first seen 20:34:07). It backs the values, not the keys: the keys of this page were not built then |
+| README-LUA | PilotsDeck README at master, https://raw.githubusercontent.com/Fragtality/PilotsDeck/master/README.md, read 2026-11-28 (VIEWS-1): 2.1.1 (the Lua Function command `lua:<file>:<function>(<arguments>)`, LUAFUNC: the file name is not case-sensitive, the function name is; the plugin ignores a command's return value), 3.5 (a standard script's functions as a key's value are run every process cycle, 50 ms; its state is kept while it is loaded; a changed file reloads it), 3.5.1 (`SimVar` registers a read, `SimRead` reads, `SimWrite` writes, `Sleep` waits, `Log` writes to `lua.log`) |
+| VIEWS-1 A-n | The ASSUMPTIONS of VIEWS-1, ruled 2026-11-28: A-1 the functions `VIEW`, `OUT`, `CHASE` and `IS` with fixed waits of 500, 300 and 100 ms, A-2 one guard for all switching keys, A-3 writes only from states 2 to 5, A-4 the untested switches (from the fixed camera, a cockpit quick view, an environment camera to a quick view) and their COCKPIT or EXTERNAL fallback, A-5 CHASE as a script key, A-6 a passing view may light a key during a switch, A-7 the titles and their short forms, A-8 the two `NOSE` keys, A-9 outside row 1, A-14 the pilot options of SEAT, DISPLAYS, LOW and PANEL |
 
 V-2 rechecked at their pages on 2026-11-16: SDK-APE (`YAW_DAMPER_TOGGLE` "Toggles yaw
 damper on/off"), SDK-APV (`AUTOPILOT YAW DAMPER` "Yaw damper active"), SDK-SYSV (`STRUCTURAL DEICE SWITCH`,
@@ -1346,6 +1560,9 @@ V-UX rechecked SDK-APE at its page on 2026-11-19: `AUTO_THROTTLE_ARM` "Toggles a
 `AUTO_THROTTLE_DISCONNECT` ("[0]: The engine to target. Use 0 to target all engines", "Disconnect the
 AutoThrottle of the AP for one engine or all engines."), `AP_SPD_VAR_INC` / `_DEC` "Increments / Decrements
 airspeed hold reference".
+
+VIEWS-1 read SDK-CAMV again at its page on 2026-11-28: `CAMERA STATE` (Enum) and `CAMERA VIEW TYPE AND
+INDEX` (`:0` the type, Enum, 0 to 5; `:1` the option, Number) are settable.
 
 Tags of the rows copied from the C172 docs, as those docs define them (each doc's "Sources"):
 
