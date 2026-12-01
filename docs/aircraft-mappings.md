@@ -1395,3 +1395,287 @@ search string `asobo_b737max`.
 | simrate 1,3 `SLOWER` | none | - | `K:SIM_RATE_DECR` | - | SDK-MISCE | Unverified |
 | simrate 1,4 `RATE` | `(A:SIMULATION RATE, number)` | number | `K:SIM_RATE_INCR`, `K:SIM_RATE_DECR` | - | SDK-MISCE, README 2.1; SDK-ENVV, PD-SRC | Unverified |
 | simrate 1,5 `FASTER` | none | - | `K:SIM_RATE_INCR` | - | SDK-MISCE | Unverified |
+
+## Cessna Citation Longitude (MSFS 2024 default, LONG-1)
+
+For [longitude.md](longitude.md): the profile `MSFS2024 Longitude` for the Cessna Citation Longitude that
+comes with MSFS 2024 (no add-on or mod). Every key of the profile except its folder and back keys has a row
+(positions are page and row,column), the keys copied from the CJ4 and VisionJet pages too: their names are
+verified on the C172 only where its rows above say so, never on the Longitude. The Longitude is not yet in
+the aircraft list of the development PC, so there is no input event list of it and no row names an input
+event: the standard events and the Working Title G3000 H-events stand in, and the Fallback cell says where
+the list may give a better name. Generated, not yet sim-tested: every row is **Unverified** until the
+checklist section "Citation Longitude profile (LONG-1)" passes (then the date and MSFS version). A key that
+fails gets "does not work" in its row, and the row stays. Tags: the page doc's "Sources".
+
+The COM pad's `X:XL24_COMPAD_LIT_...` variables are the shared script's (first listed in the C172 section),
+read here as on the VisionJet and the CJ4.
+
+No aircraft string yet (the first flight gives it), so no Profile Manager search string.
+
+| Function | Read | Units | Write | Fallback | Source | Verified |
+|---|---|---|---|---|---|---|
+| main 1,1 `BAT` | `(A:ELECTRICAL MASTER BATTERY:1, Bool)` | Bool | `K:TOGGLE_MASTER_BATTERY:1` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ELECV | Unverified |
+| main 1,2 `N1` | `(A:TURB ENG N1:1, Percent)` | Percent | none | - | SDK-ENGV | Unverified |
+| main 1,4 `PARK` | `(A:BRAKE PARKING POSITION, Bool)` | Bool | `K:PARKING_BRAKES` | the control's input event once the Longitude's list is known | AM; failed in the SF50; AM, SDK-GEARV | Unverified |
+| main 1,5 `GEAR` | `(A:GEAR HANDLE POSITION, Bool)` | Bool | `K:GEAR_TOGGLE` (long press only) | the control's input event once the Longitude's list is known | SDK-GSE; README 2.1; SDK-GEARV | Unverified |
+| main 1,6 `FLAPS` | `(A:FLAPS HANDLE INDEX, number)` | number | `K:FLAPS_INCR`, `K:FLAPS_DECR` | - | SDK-FCE, README 2.1; SDK-CTLV | Unverified |
+| main 2,1 `AP` | `(A:AUTOPILOT MASTER, Bool)` | Bool | `K:AP_MASTER` | - | AM; AM | Unverified |
+| main 2,2 `HDG` | `(A:AUTOPILOT HEADING LOCK, Bool)` | Bool | `K:AP_HDG_HOLD` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,3 `ALT` | `(A:AUTOPILOT ALTITUDE LOCK, Bool)` | Bool | `K:AP_ALT_HOLD` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,4 `VS` | `(A:AUTOPILOT VERTICAL HOLD, Bool)` | Bool | `K:AP_VS_HOLD` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,5 `NAV` | `(A:AUTOPILOT NAV1 LOCK, Bool)` | Bool | `K:AP_NAV1_HOLD` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,6 `APR` | `(A:AUTOPILOT APPROACH HOLD, Bool)` | Bool | `K:AP_APR_HOLD` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,7 `FLC` | `(A:AUTOPILOT FLIGHT LEVEL CHANGE, Bool)` | Bool | `K:FLIGHT_LEVEL_CHANGE` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 2,8 `FD` | `(A:AUTOPILOT FLIGHT DIRECTOR ACTIVE, Bool)` | Bool | `K:TOGGLE_FLIGHT_DIRECTOR` | the control's input event once the Longitude's list is known | SDK-APE; SDK-APV | Unverified |
+| main 3,1 `COM1` | `(A:COM ACTIVE FREQUENCY:1, MHz)`, `(A:COM STANDBY FREQUENCY:1, MHz)` | MHz | `K:COM_STBY_RADIO_SWAP` | - | SDK-RADE; SDK-RADV, SDK-UNITS | Unverified |
+| main 3,2 `XPDR` | `(A:TRANSPONDER CODE:1, Bco16)` | Bco16 | none | - | SDK-RADV | Unverified |
+| main 3,3 `ATC` | none | - | `K:SIMUI_WINDOW_HIDESHOW` | - | SDK-MISCE | Unverified |
+| main 3,4 `MAP` | none | - | `K:FLIGHT_MAP` | - | SDK-MISCE | Unverified |
+| main 3,5 `CDI` | `(A:GPS DRIVES NAV1, Bool)` | Bool | `K:TOGGLE_GPS_DRIVES_NAV1` | - | SDK-RADE; SDK-RADV | Unverified |
+| main 3,6 `BARO` | `(A:KOHLSMAN SETTING HG:1, inHg)` | inHg | `K:BAROMETRIC`, `K:BAROMETRIC_STD_PRESSURE` | - | SDK-INSTE; SDK-INSTE; HH-MS; README 2.1; as visionjet-sf50.md; SDK-SYSV | Unverified |
+| main 4,1 `NAV LT` | `(A:LIGHT NAV, Bool)` | Bool | `K:TOGGLE_NAV_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| main 4,2 `BCN` | `(A:LIGHT BEACON, Bool)` | Bool | `K:TOGGLE_BEACON_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| main 4,3 `STRB` | `(A:LIGHT STROBE, Bool)` | Bool | `K:STROBES_TOGGLE` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| main 4,4 `LDG` | `(A:LIGHT LANDING, Bool)` | Bool | `K:LANDING_LIGHTS_TOGGLE` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| main 4,5 `TAXI` | `(A:LIGHT TAXI, Bool)` | Bool | `K:TOGGLE_TAXI_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| main 4,6 `PITOT` | `(A:PITOT HEAT, Bool)` | Bool | `K:PITOT_HEAT_TOGGLE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| main 4,7 `ICE` | `(A:STRUCTURAL DEICE SWITCH, Bool)` | Bool | `K:TOGGLE_STRUCTURAL_DEICE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| trim 1,6 `SPD BRK` | `(A:SPOILERS HANDLE POSITION, percent)` | percent | `K:SPOILERS_TOGGLE` | - | SDK-FCE; SDK-CTLV, SDK-UNITS | Unverified |
+| trim 1,7 `SPLR ARM` | `(A:SPOILERS ARMED, Bool)` | Bool | `K:SPOILERS_ARM_TOGGLE` | the control's input event once the Longitude's list is known | SDK-FCE; SDK-CTLV | Unverified |
+| trim 2,2 `TRIM UP` hold to repeat (code 25; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(25)` key down, `lua:XL24-LONG:RELEASE(25)` key up (Hold Switch); the script sends `K:ELEV_TRIM_UP` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| trim 2,6 `AIL L` hold to repeat (code 27; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(27)` key down, `lua:XL24-LONG:RELEASE(27)` key up (Hold Switch); the script sends `K:AILERON_TRIM_LEFT` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| trim 2,7 `AIL TRIM` | `(A:AILERON TRIM PCT, percent)` | percent | none | - | SDK-CTLV, SDK-UNITS | Unverified |
+| trim 2,8 `AIL R` hold to repeat (code 28; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(28)` key down, `lua:XL24-LONG:RELEASE(28)` key up (Hold Switch); the script sends `K:AILERON_TRIM_RIGHT` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| trim 3,4 `TRIM` | `(A:ELEVATOR TRIM PCT EX2, percent)` | percent | none | - | SDK-CTLV, SDK-UNITS | Unverified |
+| trim 3,6 `RUD L` hold to repeat (code 29; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(29)` key down, `lua:XL24-LONG:RELEASE(29)` key up (Hold Switch); the script sends `K:RUDDER_TRIM_LEFT` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| trim 3,7 `RUD TRIM` | `(A:RUDDER TRIM PCT, percent)` | percent | none | - | SDK-CTLV, SDK20-CTLV, SDK-UNITS | Unverified |
+| trim 3,8 `RUD R` hold to repeat (code 30; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(30)` key down, `lua:XL24-LONG:RELEASE(30)` key up (Hold Switch); the script sends `K:RUDDER_TRIM_RIGHT` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| trim 4,2 `TRIM DN` hold to repeat (code 26; trim, cap 160) | none | - | `lua:XL24-LONG:HOLD(26)` key down, `lua:XL24-LONG:RELEASE(26)` key up (Hold Switch); the script sends `K:ELEV_TRIM_DN` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-FCE | Unverified |
+| views 1,2 `COCKPIT` | `(A:CAMERA STATE, Enum)` | Enum | `(A:CAMERA STATE, Enum)`, On `$=2` / Off `` | - | SDK-CAMV, README 2.1.1, 2.1.2; SDK-CAMV, SDK-UNITS | Unverified |
+| views 1,3 `EXTERNAL` | `(A:CAMERA STATE, Enum)` | Enum | `(A:CAMERA STATE, Enum)`, On `$2,=3<` / Off `` | - | SDK-CAMV, README 2.1.1, 2.1.2; SDK-CAMV, SDK-UNITS | Unverified |
+| views 1,4 `CAMERA` | `(A:CAMERA STATE, Enum)` | Enum | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| views 1,5 `VIEW` | `(A:CAMERA VIEW TYPE AND INDEX:0, Enum)` | Enum | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| views 1,6 `VIEW NO` | `(A:CAMERA VIEW TYPE AND INDEX:1, number)` | number | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| views 1,7 `MAP` | none | - | `K:FLIGHT_MAP` | - | SDK-MISCE | Unverified |
+| views 2,1 `PILOT 1` | `lua:XL24-VIEWS:IS(2,1,0)` | - | `lua:XL24-VIEWS:VIEW(1,0)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 2,2 `PILOT 2` | `lua:XL24-VIEWS:IS(2,1,1)` | - | `lua:XL24-VIEWS:VIEW(1,1)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 2,3 `PILOT 3` | `lua:XL24-VIEWS:IS(2,1,2)` | - | `lua:XL24-VIEWS:VIEW(1,2)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 2,4 `PILOT 4` | `lua:XL24-VIEWS:IS(2,1,3)` | - | `lua:XL24-VIEWS:VIEW(1,3)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 2,5 `PILOT 5` | `lua:XL24-VIEWS:IS(2,1,4)` | - | `lua:XL24-VIEWS:VIEW(1,4)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,1 `INSTR 1` | `lua:XL24-VIEWS:IS(2,2,0)` | - | `lua:XL24-VIEWS:VIEW(2,0)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,2 `INSTR 2` | `lua:XL24-VIEWS:IS(2,2,1)` | - | `lua:XL24-VIEWS:VIEW(2,1)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,3 `INSTR 3` | `lua:XL24-VIEWS:IS(2,2,2)` | - | `lua:XL24-VIEWS:VIEW(2,2)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,4 `INSTR 4` | `lua:XL24-VIEWS:IS(2,2,3)` | - | `lua:XL24-VIEWS:VIEW(2,3)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,5 `INSTR 5` | `lua:XL24-VIEWS:IS(2,2,4)` | - | `lua:XL24-VIEWS:VIEW(2,4)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,6 `INSTR 6` | `lua:XL24-VIEWS:IS(2,2,5)` | - | `lua:XL24-VIEWS:VIEW(2,5)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,7 `INSTR 7` | `lua:XL24-VIEWS:IS(2,2,6)` | - | `lua:XL24-VIEWS:VIEW(2,6)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 3,8 `INSTR 8` | `lua:XL24-VIEWS:IS(2,2,7)` | - | `lua:XL24-VIEWS:VIEW(2,7)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| views 4,1 `INSTR 9` | `lua:XL24-VIEWS:IS(2,2,8)` | - | `lua:XL24-VIEWS:VIEW(2,8)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 1,3 `CHASE` | `lua:XL24-VIEWS:IS(3,0,0)` | - | `lua:XL24-VIEWS:CHASE(3)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 1,4 `CAMERA` | `(A:CAMERA STATE, Enum)` | Enum | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| outside 1,5 `VIEW` | `(A:CAMERA VIEW TYPE AND INDEX:0, Enum)` | Enum | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| outside 1,6 `VIEW NO` | `(A:CAMERA VIEW TYPE AND INDEX:1, number)` | number | none | - | SDK-CAMV, SDK-UNITS | Unverified |
+| outside 2,1 `LEFT` | `lua:XL24-VIEWS:IS(3,4,0)` | - | `lua:XL24-VIEWS:OUT(3,4,0)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,2 `NOSE` | `lua:XL24-VIEWS:IS(3,4,1)` | - | `lua:XL24-VIEWS:OUT(3,4,1)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,3 `RIGHT` | `lua:XL24-VIEWS:IS(3,4,2)` | - | `lua:XL24-VIEWS:OUT(3,4,2)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,4 `TOP` | `lua:XL24-VIEWS:IS(3,4,3)` | - | `lua:XL24-VIEWS:OUT(3,4,3)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,5 `R FRONT` | `lua:XL24-VIEWS:IS(3,4,4)` | - | `lua:XL24-VIEWS:OUT(3,4,4)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,6 `L FRONT` | `lua:XL24-VIEWS:IS(3,4,5)` | - | `lua:XL24-VIEWS:OUT(3,4,5)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,7 `R REAR` | `lua:XL24-VIEWS:IS(3,4,6)` | - | `lua:XL24-VIEWS:OUT(3,4,6)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 2,8 `L REAR` | `lua:XL24-VIEWS:IS(3,4,7)` | - | `lua:XL24-VIEWS:OUT(3,4,7)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,1 `TAIL CAM` | `lua:XL24-VIEWS:IS(5,5,0)` | - | `lua:XL24-VIEWS:OUT(5,5,0)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,2 `WING` | `lua:XL24-VIEWS:IS(5,5,1)` | - | `lua:XL24-VIEWS:OUT(5,5,1)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,3 `GEAR` | `lua:XL24-VIEWS:IS(5,5,2)` | - | `lua:XL24-VIEWS:OUT(5,5,2)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,4 `NOSE` | `lua:XL24-VIEWS:IS(5,5,3)` | - | `lua:XL24-VIEWS:OUT(5,5,3)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,5 `NOSE CL` | `lua:XL24-VIEWS:IS(5,5,4)` | - | `lua:XL24-VIEWS:OUT(5,5,4)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,6 `L FRONT 3/4` | `lua:XL24-VIEWS:IS(5,5,5)` | - | `lua:XL24-VIEWS:OUT(5,5,5)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,7 `NOSE LOW` | `lua:XL24-VIEWS:IS(5,5,7)` | - | `lua:XL24-VIEWS:OUT(5,5,7)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 3,8 `TAIL` | `lua:XL24-VIEWS:IS(5,5,8)` | - | `lua:XL24-VIEWS:OUT(5,5,8)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,1 `OVERHEAD` | `lua:XL24-VIEWS:IS(5,5,9)` | - | `lua:XL24-VIEWS:OUT(5,5,9)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,2 `R REAR 3/4` | `lua:XL24-VIEWS:IS(5,5,10)` | - | `lua:XL24-VIEWS:OUT(5,5,10)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,3 `COCKPIT EXT` | `lua:XL24-VIEWS:IS(5,5,16)` | - | `lua:XL24-VIEWS:OUT(5,5,16)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,4 `AFT VIEW` | `lua:XL24-VIEWS:IS(5,5,11)` | - | `lua:XL24-VIEWS:OUT(5,5,11)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,5 `R SEAT` | `lua:XL24-VIEWS:IS(5,5,12)` | - | `lua:XL24-VIEWS:OUT(5,5,12)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,6 `C SEAT` | `lua:XL24-VIEWS:IS(5,5,13)` | - | `lua:XL24-VIEWS:OUT(5,5,13)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,7 `DOOR` | `lua:XL24-VIEWS:IS(5,5,14)` | - | `lua:XL24-VIEWS:OUT(5,5,14)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| outside 4,8 `L SEAT` | `lua:XL24-VIEWS:IS(5,5,15)` | - | `lua:XL24-VIEWS:OUT(5,5,15)` | - | README-LUA 2.1.1 LUAFUNC; SDK-CAMV; README-LUA 2.1.1, 3.5 | Unverified |
+| gtc 1,2 `GTC1 OUT-` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Large_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 1,3 `GTC1 OUT+` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Large_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 1,4 `GTC1 PUSH` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 1,6 `GTC2 OUT-` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Large_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 1,7 `GTC2 OUT+` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Large_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 1,8 `GTC2 PUSH` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,2 `GTC1 IN-` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Small_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,3 `GTC1 IN+` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Small_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,4 `GTC1 LONG` | none | - | `H:AS3000_TSC_Vertical_1_RightKnob_Push_Long` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,6 `GTC2 IN-` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Small_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,7 `GTC2 IN+` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Small_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 2,8 `GTC2 LONG` | none | - | `H:AS3000_TSC_Vertical_2_RightKnob_Push_Long` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,2 `GTC1 MID-` | none | - | `H:AS3000_TSC_Vertical_1_MiddleKnob_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,3 `GTC1 MID+` | none | - | `H:AS3000_TSC_Vertical_1_MiddleKnob_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,4 `GTC1 MID PUSH` | none | - | `H:AS3000_TSC_Vertical_1_MiddleKnob_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,6 `GTC2 MID-` | none | - | `H:AS3000_TSC_Vertical_2_MiddleKnob_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,7 `GTC2 MID+` | none | - | `H:AS3000_TSC_Vertical_2_MiddleKnob_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 3,8 `GTC2 MID PUSH` | none | - | `H:AS3000_TSC_Vertical_2_MiddleKnob_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,2 `GTC1 RNG-` | none | - | `H:AS3000_TSC_Vertical_1_Joystick_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,3 `GTC1 RNG+` | none | - | `H:AS3000_TSC_Vertical_1_Joystick_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,4 `GTC1 JOY PUSH` | none | - | `H:AS3000_TSC_Vertical_1_Joystick_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,6 `GTC2 RNG-` | none | - | `H:AS3000_TSC_Vertical_2_Joystick_DEC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,7 `GTC2 RNG+` | none | - | `H:AS3000_TSC_Vertical_2_Joystick_INC` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| gtc 4,8 `GTC2 JOY PUSH` | none | - | `H:AS3000_TSC_Vertical_2_Joystick_Push` | the GTC indexes 2 and 3 in place of 1 and 2 | WT-G3000H; README 2.1.1 | Unverified |
+| vspeeds 1,2 `VS0` | `(A:DESIGN SPEED VS0, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 1,3 `VS1` | `(A:DESIGN SPEED VS1, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 1,4 `VR` | `(A:DESIGN SPEED MIN ROTATION, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 1,6 `CLIMB` | `(A:DESIGN SPEED CLIMB, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 2,2 `CRUISE` | `(A:DESIGN SPEED VC, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 2,4 `VNE` | `(A:REFERENCE SPEED MAX IAS, knots)` | knots | none | - | SDK-FMV, SDK-UNITS | Unverified |
+| vspeeds 2,5 `VFE` | `(A:FLAPS CURRENT SPEED LIMITATION, knots)` | knots | none | - | SDK-CTLV, SDK-UNITS | Unverified |
+| simrate 1,2 `1X` | `(A:SIMULATION RATE, number)` | number | `lua:XL24-SIMRATE:SET(1)` (steps `K:SIM_RATE_INCR` / `K:SIM_RATE_DECR`) | - | README 2.1.1 LUAFUNC, 3.5.1; SDK-MISCE; P2-6 route ruling; SDK-ENVV, PD-SRC | Unverified |
+| simrate 1,3 `SLOWER` | none | - | `K:SIM_RATE_DECR` | - | SDK-MISCE | Unverified |
+| simrate 1,4 `RATE` | `(A:SIMULATION RATE, number)` | number | `K:SIM_RATE_INCR`, `K:SIM_RATE_DECR` | - | SDK-MISCE, README 2.1; SDK-ENVV, PD-SRC | Unverified |
+| simrate 1,5 `FASTER` | none | - | `K:SIM_RATE_INCR` | - | SDK-MISCE | Unverified |
+| compad 1,2 `COM1` | `(A:COM ACTIVE FREQUENCY:1, MHz)`, `(A:COM STANDBY FREQUENCY:1, MHz)` | MHz | `K:COM_STBY_RADIO_SWAP` | - | SDK-RADE; SDK-RADV | Unverified |
+| compad 1,3 `ENTRY` | `X:XL24_COMPAD_ENTRY` | - | none | - | README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 1,6 `7` | `X:XL24_COMPAD_LIT_7` | - | `lua:XL24-COMPAD:DIGIT(7)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 1,7 `8` | `X:XL24_COMPAD_LIT_8` | - | `lua:XL24-COMPAD:DIGIT(8)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 1,8 `9` | `X:XL24_COMPAD_LIT_9` | - | `lua:XL24-COMPAD:DIGIT(9)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 2,2 `STBY ID` | `(A:COM STANDBY FREQ IDENT:1, String)` | String | none | - | SDK-RADV; PD-SRC string A-Var | Unverified |
+| compad 2,6 `4` | `X:XL24_COMPAD_LIT_4` | - | `lua:XL24-COMPAD:DIGIT(4)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 2,7 `5` | `X:XL24_COMPAD_LIT_5` | - | `lua:XL24-COMPAD:DIGIT(5)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 2,8 `6` | `X:XL24_COMPAD_LIT_6` | - | `lua:XL24-COMPAD:DIGIT(6)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 3,6 `1` | `X:XL24_COMPAD_LIT_1` | - | `lua:XL24-COMPAD:DIGIT(1)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 3,7 `2` | `X:XL24_COMPAD_LIT_2` | - | `lua:XL24-COMPAD:DIGIT(2)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 3,8 `3` | `X:XL24_COMPAD_LIT_3` | - | `lua:XL24-COMPAD:DIGIT(3)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 4,6 `CLR` | `X:XL24_COMPAD_LIT_CLR` | - | `lua:XL24-COMPAD:BACK`, `lua:XL24-COMPAD:CLEAR` | - | README 2.1.1 LUAFUNC, 2.1; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 4,7 `0` | `X:XL24_COMPAD_LIT_0` | - | `lua:XL24-COMPAD:DIGIT(0)` | - | README 2.1.1 LUAFUNC; README 2.1.1 INTERNAL; written by the script | Unverified |
+| compad 4,8 `ENT` | `X:XL24_COMPAD_LIT_ENT` | - | `lua:XL24-COMPAD:ENTER`, `lua:XL24-COMPAD:ENTER_SWAP` | - | README 2.1.1 LUAFUNC, 2.1; README 2.1.1 INTERNAL; written by the script | Unverified |
+| autopilot 1,2 `AP` | `(A:AUTOPILOT MASTER, Bool)` | Bool | `K:AP_MASTER` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 1,3 `FD` | `(A:AUTOPILOT FLIGHT DIRECTOR ACTIVE, Bool)` | Bool | `K:TOGGLE_FLIGHT_DIRECTOR` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 1,4 `HDG` | `(A:AUTOPILOT HEADING LOCK, Bool)` | Bool | `K:AP_HDG_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 1,5 `NAV` | `(A:AUTOPILOT NAV1 LOCK, Bool)` | Bool | `K:AP_NAV1_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 1,6 `APR` | `(A:AUTOPILOT APPROACH HOLD, Bool)` | Bool | `K:AP_APR_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 1,7 `BC` | `(A:AUTOPILOT BACKCOURSE HOLD, Bool)` | Bool | `K:AP_BC_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 2,1 `ALT` | `(A:AUTOPILOT ALTITUDE LOCK, Bool)` | Bool | `K:AP_ALT_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 2,2 `HDG+` hold to repeat (code 1; fast, cap 360) | none | - | `lua:XL24-LONG:HOLD(1)` key down, `lua:XL24-LONG:RELEASE(1)` key up (Hold Switch); the script sends `K:HEADING_BUG_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 2,3 `CRS+` hold to repeat (code 3; fast, cap 360) | none | - | `lua:XL24-LONG:HOLD(3)` key down, `lua:XL24-LONG:RELEASE(3)` key up (Hold Switch); the script sends `K:VOR1_OBI_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| autopilot 2,4 `ALT+` hold to repeat (code 5; alt, cap 400) | none | - | `lua:XL24-LONG:HOLD(5)` key down, `lua:XL24-LONG:RELEASE(5)` key up (Hold Switch); the script sends `K:AP_ALT_VAR_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 2,5 `VS+` hold to repeat (code 7; slow, cap 40) | none | - | `lua:XL24-LONG:HOLD(7)` key down, `lua:XL24-LONG:RELEASE(7)` key up (Hold Switch); the script sends `K:AP_VS_VAR_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 2,6 `SPD+` hold to repeat (code 9; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(9)` key down, `lua:XL24-LONG:RELEASE(9)` key up (Hold Switch); the script sends `K:AP_SPD_VAR_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 2,7 `YD` | `(A:AUTOPILOT YAW DAMPER, Bool)` | Bool | `K:YAW_DAMPER_TOGGLE` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 2,8 `BANK` | `(A:AUTOPILOT MAX BANK ID, number)` | number | `K:AP_MAX_BANK_INC`, `K:AP_MAX_BANK_DEC` | - | SDK-APE, README 2.1; SDK-APV | Unverified |
+| autopilot 3,1 `VS` | `(A:AUTOPILOT VERTICAL HOLD, Bool)` | Bool | `K:AP_VS_HOLD` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 3,2 `HDG BUG` | `(A:AUTOPILOT HEADING LOCK DIR, Degrees)` | Degrees | none | - | SDK-APV | Unverified |
+| autopilot 3,3 `CRS1` | `(A:NAV OBS:1, Degrees)` | Degrees | none | - | SDK-RADV | Unverified |
+| autopilot 3,4 `ALT SEL` | `(A:AUTOPILOT ALTITUDE LOCK VAR, Feet)` | Feet | none | - | SDK-APV | Unverified |
+| autopilot 3,5 `VS TGT` | `(A:AUTOPILOT VERTICAL HOLD VAR, Feet/minute)` | Feet/minute | none | - | SDK-APV | Unverified |
+| autopilot 3,6 `SPD TGT` | `(A:AUTOPILOT AIRSPEED HOLD VAR, Knots)` | Knots | none | - | SDK-APV | Unverified |
+| autopilot 3,7 `MACH TGT` | `(A:AUTOPILOT MACH HOLD VAR, number)` | number | none | - | SDK-APV | Unverified |
+| autopilot 3,8 `IAS/MACH` | `(A:AUTOPILOT MANAGED SPEED IN MACH, Bool)` | Bool | `K:AP_MANAGED_SPEED_IN_MACH_TOGGLE` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 4,1 `FLC` | `(A:AUTOPILOT FLIGHT LEVEL CHANGE, Bool)` | Bool | `K:FLIGHT_LEVEL_CHANGE` | - | SDK-APE; SDK-APV | Unverified |
+| autopilot 4,2 `HDG-` hold to repeat (code 2; fast, cap 360) | none | - | `lua:XL24-LONG:HOLD(2)` key down, `lua:XL24-LONG:RELEASE(2)` key up (Hold Switch); the script sends `K:HEADING_BUG_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 4,3 `CRS-` hold to repeat (code 4; fast, cap 360) | none | - | `lua:XL24-LONG:HOLD(4)` key down, `lua:XL24-LONG:RELEASE(4)` key up (Hold Switch); the script sends `K:VOR1_OBI_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| autopilot 4,4 `ALT-` hold to repeat (code 6; alt, cap 400) | none | - | `lua:XL24-LONG:HOLD(6)` key down, `lua:XL24-LONG:RELEASE(6)` key up (Hold Switch); the script sends `K:AP_ALT_VAR_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 4,5 `VS-` hold to repeat (code 8; slow, cap 40) | none | - | `lua:XL24-LONG:HOLD(8)` key down, `lua:XL24-LONG:RELEASE(8)` key up (Hold Switch); the script sends `K:AP_VS_VAR_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 4,6 `SPD-` hold to repeat (code 10; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(10)` key down, `lua:XL24-LONG:RELEASE(10)` key up (Hold Switch); the script sends `K:AP_SPD_VAR_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-APE | Unverified |
+| autopilot 4,7 `A/T` | `(A:AUTOPILOT THROTTLE ARM, Bool)` | Bool | `K:AUTO_THROTTLE_ARM` | a readout, then the Longitude's input event once its list is known | SDK-APE; SDK-APV | Unverified |
+| xpdr 1,2 `XPDR` | `(A:TRANSPONDER CODE:1, Bco16)` | Bco16 | none | - | SDK-RADV | Unverified |
+| xpdr 1,3 `ENTRY` | `X:XL24_XPDRPAD_ENTRY` | - | none | - | README 2.1.1 INTERNAL; written by the script | Unverified |
+| xpdr 1,4 `MODE` | `(A:TRANSPONDER STATE:1, Enum)` | Enum | none | - | SDK-RADV | Unverified |
+| xpdr 1,6 `7` | none | - | `lua:XL24-XPDRPAD:DIGIT(7)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 2,2 `STBY` | `(A:TRANSPONDER STATE:1, Enum)` | Enum | `(A:TRANSPONDER STATE:1, Enum)`, On `$=1` / Off `` | - | SDK-RADV, README 2.1.1, 2.1.2; SDK-RADV | Unverified |
+| xpdr 2,3 `ON` | `(A:TRANSPONDER STATE:1, Enum)` | Enum | `(A:TRANSPONDER STATE:1, Enum)`, On `$=3` / Off `` | - | SDK-RADV, README 2.1.1, 2.1.2; SDK-RADV | Unverified |
+| xpdr 2,4 `ALT` | `(A:TRANSPONDER STATE:1, Enum)` | Enum | `(A:TRANSPONDER STATE:1, Enum)`, On `$=4` / Off `` | - | SDK-RADV, README 2.1.1, 2.1.2; SDK-RADV | Unverified |
+| xpdr 2,6 `4` | none | - | `lua:XL24-XPDRPAD:DIGIT(4)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 2,7 `5` | none | - | `lua:XL24-XPDRPAD:DIGIT(5)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 2,8 `6` | none | - | `lua:XL24-XPDRPAD:DIGIT(6)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 3,2 `IDENT` | `(A:TRANSPONDER IDENT:1, Bool)` | Bool | `K:XPNDR_IDENT_ON` | - | SDK-RADE; SDK-RADV | Unverified |
+| xpdr 3,3 `VFR` | none | - | `K:XPNDR_SET:4608` | - | SDK-RADE | Unverified |
+| xpdr 3,6 `1` | none | - | `lua:XL24-XPDRPAD:DIGIT(1)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 3,7 `2` | none | - | `lua:XL24-XPDRPAD:DIGIT(2)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 3,8 `3` | none | - | `lua:XL24-XPDRPAD:DIGIT(3)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 4,6 `CLR` | none | - | `lua:XL24-XPDRPAD:BACK`, `lua:XL24-XPDRPAD:CLEAR` | - | README 2.1.1 LUAFUNC, 2.1 | Unverified |
+| xpdr 4,7 `0` | none | - | `lua:XL24-XPDRPAD:DIGIT(0)` | - | README 2.1.1 LUAFUNC | Unverified |
+| xpdr 4,8 `ENT` | none | - | `lua:XL24-XPDRPAD:ENTER` | - | README 2.1.1 LUAFUNC | Unverified |
+| radios 1,2 `NAV1` | `(A:NAV ACTIVE FREQUENCY:1, MHz)`, `(A:NAV STANDBY FREQUENCY:1, MHz)` | MHz | `K:NAV1_RADIO_SWAP` | - | SDK-RADE; SDK-RADV | Unverified |
+| radios 1,3 `NAV1 ID` | `(A:NAV IDENT:1, String)` | String | none | - | SDK-RADV | Unverified |
+| radios 1,4 `NAV2` | `(A:NAV ACTIVE FREQUENCY:2, MHz)`, `(A:NAV STANDBY FREQUENCY:2, MHz)` | MHz | `K:NAV2_RADIO_SWAP` | - | SDK-RADE; SDK-RADV | Unverified |
+| radios 1,5 `NAV2 ID` | `(A:NAV IDENT:2, String)` | String | none | - | SDK-RADV | Unverified |
+| radios 1,6 `COM2` | `(A:COM ACTIVE FREQUENCY:2, MHz)`, `(A:COM STANDBY FREQUENCY:2, MHz)` | MHz | `K:COM2_RADIO_SWAP` | - | SDK-RADE; SDK-RADV | Unverified |
+| radios 1,7 `COM2 ID` | `(A:COM ACTIVE FREQ IDENT:2, String)` | String | none | - | SDK-RADV | Unverified |
+| radios 1,8 `BARO` | `(A:KOHLSMAN SETTING HG:1, inHg)` | inHg | none | - | SDK-SYSV | Unverified |
+| radios 2,2 `MHZ+` hold to repeat (code 13; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(13)` key down, `lua:XL24-LONG:RELEASE(13)` key up (Hold Switch); the script sends `K:NAV1_RADIO_WHOLE_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,3 `KHZ+` hold to repeat (code 14; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(14)` key down, `lua:XL24-LONG:RELEASE(14)` key up (Hold Switch); the script sends `K:NAV1_RADIO_FRACT_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,4 `MHZ+` hold to repeat (code 15; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(15)` key down, `lua:XL24-LONG:RELEASE(15)` key up (Hold Switch); the script sends `K:NAV2_RADIO_WHOLE_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,5 `KHZ+` hold to repeat (code 16; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(16)` key down, `lua:XL24-LONG:RELEASE(16)` key up (Hold Switch); the script sends `K:NAV2_RADIO_FRACT_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,6 `MHZ+` hold to repeat (code 17; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(17)` key down, `lua:XL24-LONG:RELEASE(17)` key up (Hold Switch); the script sends `K:COM2_RADIO_WHOLE_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,7 `KHZ+` hold to repeat (code 18; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(18)` key down, `lua:XL24-LONG:RELEASE(18)` key up (Hold Switch); the script sends `K:COM2_RADIO_FRACT_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 2,8 `BARO+` hold to repeat (code 11; baro, cap 200) | none | - | `lua:XL24-LONG:HOLD(11)` key down, `lua:XL24-LONG:RELEASE(11)` key up (Hold Switch); the script sends `K:KOHLSMAN_INC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-INSTE; weak, as visionjet-sf50.md | Unverified |
+| radios 3,2 `MHZ-` hold to repeat (code 19; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(19)` key down, `lua:XL24-LONG:RELEASE(19)` key up (Hold Switch); the script sends `K:NAV1_RADIO_WHOLE_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,3 `KHZ-` hold to repeat (code 20; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(20)` key down, `lua:XL24-LONG:RELEASE(20)` key up (Hold Switch); the script sends `K:NAV1_RADIO_FRACT_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,4 `MHZ-` hold to repeat (code 21; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(21)` key down, `lua:XL24-LONG:RELEASE(21)` key up (Hold Switch); the script sends `K:NAV2_RADIO_WHOLE_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,5 `KHZ-` hold to repeat (code 22; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(22)` key down, `lua:XL24-LONG:RELEASE(22)` key up (Hold Switch); the script sends `K:NAV2_RADIO_FRACT_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,6 `MHZ-` hold to repeat (code 23; slow, cap 30) | none | - | `lua:XL24-LONG:HOLD(23)` key down, `lua:XL24-LONG:RELEASE(23)` key up (Hold Switch); the script sends `K:COM2_RADIO_WHOLE_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,7 `KHZ-` hold to repeat (code 24; fast, cap 200) | none | - | `lua:XL24-LONG:HOLD(24)` key down, `lua:XL24-LONG:RELEASE(24)` key up (Hold Switch); the script sends `K:COM2_RADIO_FRACT_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-RADE | Unverified |
+| radios 3,8 `BARO-` hold to repeat (code 12; baro, cap 200) | none | - | `lua:XL24-LONG:HOLD(12)` key down, `lua:XL24-LONG:RELEASE(12)` key up (Hold Switch); the script sends `K:KOHLSMAN_DEC` | - | README 2.1.1 LUAFUNC, 2.1.2; PD-HOLD; SDK-INSTE; weak, as visionjet-sf50.md | Unverified |
+| radios 4,6 `MIC1` | `(A:COM TRANSMIT:1, Bool)` | Bool | `K:PILOT_TRANSMITTER_SET:0` | - | SDK-RADE; SDK-RADV | Unverified |
+| radios 4,7 `MIC2` | `(A:COM TRANSMIT:2, Bool)` | Bool | `K:PILOT_TRANSMITTER_SET:1` | - | SDK-RADE; SDK-RADV | Unverified |
+| systems 1,2 `BAT L` | `(A:ELECTRICAL MASTER BATTERY:1, Bool)` | Bool | `K:TOGGLE_MASTER_BATTERY:1` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ELECV | Unverified |
+| systems 1,3 `BAT R` | `(A:ELECTRICAL MASTER BATTERY:2, Bool)` | Bool | `K:TOGGLE_MASTER_BATTERY:2` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ELECV | Unverified |
+| systems 1,4 `GEN L` | `(A:GENERAL ENG MASTER ALTERNATOR:1, Bool)` | Bool | `K:TOGGLE_ALTERNATOR1` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ENGV | Unverified |
+| systems 1,5 `GEN R` | `(A:GENERAL ENG MASTER ALTERNATOR:2, Bool)` | Bool | `K:TOGGLE_ALTERNATOR2` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ENGV | Unverified |
+| systems 1,6 `AVIONICS` | `(A:AVIONICS MASTER SWITCH:1, Bool)` | Bool | none | - | SDK-SYSV | Unverified |
+| systems 1,7 `APU GEN` | `(A:APU GENERATOR SWITCH:1, Bool)` | Bool | `K:APU_GENERATOR_SWITCH_TOGGLE:1` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ELECV | Unverified |
+| systems 1,8 `EXT PWR` | `(A:EXTERNAL POWER ON:1, Bool)` | Bool | `K:TOGGLE_EXTERNAL_POWER` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-ELECV | Unverified |
+| systems 2,2 `BUS V` | `(A:ELECTRICAL MAIN BUS VOLTAGE:1, Volts)` | Volts | none | - | SDK-ELECV | Unverified |
+| systems 2,3 `BATT A` | `(A:ELECTRICAL BATTERY LOAD:1, Amperes)` | Amperes | none | - | SDK-ELECV | Unverified |
+| systems 2,4 `HYD PSI` | `(A:HYDRAULIC PRESSURE:1, psi)` | psi | none | - | SDK-SYSV | Unverified |
+| systems 2,5 `APU %` | `(A:APU PCT RPM, Percent)` | Percent | none | - | SDK-ELECV, SDK-UNITS | Unverified |
+| systems 2,6 `APU START` | `(A:APU SWITCH, Bool)` | Bool | `K:APU_STARTER` (long press only) | the control's input event once the Longitude's list is known | SDK-ELECE; README 2.1; SDK-ELECV | Unverified |
+| systems 2,7 `APU OFF` | `(A:APU SWITCH, Bool)` | Bool | `K:APU_OFF_SWITCH` (long press only) | the control's input event once the Longitude's list is known | SDK-ELECE; README 2.1; SDK-ELECV | Unverified |
+| systems 3,2 `XFER` | `(A:FUEL CROSS FEED, Enum)` | Enum | none | - | SDK-FUELV | Unverified |
+| systems 3,3 `PUMP L` | `(A:GENERAL ENG FUEL PUMP SWITCH:1, Bool)` | Bool | `K:TOGGLE_ELECT_FUEL_PUMP1` | the control's input event once the Longitude's list is known | SDK-ENGE; SDK-ENGV | Unverified |
+| systems 3,4 `PUMP R` | `(A:GENERAL ENG FUEL PUMP SWITCH:2, Bool)` | Bool | `K:TOGGLE_ELECT_FUEL_PUMP2` | the control's input event once the Longitude's list is known | SDK-ENGE; SDK-ENGV | Unverified |
+| engine 1,2 `N1 L` | `(A:TURB ENG N1:1, Percent)` | Percent | none | - | SDK-ENGV | Unverified |
+| engine 1,3 `N2 L` | `(A:TURB ENG N2:1, Percent)` | Percent | none | - | SDK-ENGV | Unverified |
+| engine 1,4 `ITT L` | `(A:TURB ENG ITT:1, Celsius)` | Celsius | none | - | SDK-ENGV | Unverified |
+| engine 1,5 `FF L` | `(A:TURB ENG FUEL FLOW PPH:1, Pounds per hour)` | Pounds per hour | none | - | SDK-ENGV | Unverified |
+| engine 1,6 `OIL P L` | `(A:GENERAL ENG OIL PRESSURE:1, psi)` | psi | none | - | SDK-ENGV | Unverified |
+| engine 1,7 `OIL T L` | `(A:GENERAL ENG OIL TEMPERATURE:1, fahrenheit)` | fahrenheit | none | - | SDK-ENGV | Unverified |
+| engine 2,2 `N1 R` | `(A:TURB ENG N1:2, Percent)` | Percent | none | - | SDK-ENGV | Unverified |
+| engine 2,3 `N2 R` | `(A:TURB ENG N2:2, Percent)` | Percent | none | - | SDK-ENGV | Unverified |
+| engine 2,4 `ITT R` | `(A:TURB ENG ITT:2, Celsius)` | Celsius | none | - | SDK-ENGV | Unverified |
+| engine 2,5 `FF R` | `(A:TURB ENG FUEL FLOW PPH:2, Pounds per hour)` | Pounds per hour | none | - | SDK-ENGV | Unverified |
+| engine 2,6 `OIL P R` | `(A:GENERAL ENG OIL PRESSURE:2, psi)` | psi | none | - | SDK-ENGV | Unverified |
+| engine 2,7 `OIL T R` | `(A:GENERAL ENG OIL TEMPERATURE:2, fahrenheit)` | fahrenheit | none | - | SDK-ENGV | Unverified |
+| engine 3,2 `START L` | `(A:GENERAL ENG STARTER:1, Bool)` | Bool | none | - | SDK-ENGV | Unverified |
+| engine 3,3 `RUN L` | `(A:GENERAL ENG COMBUSTION:1, Bool)` | Bool | none | - | SDK-ENGV | Unverified |
+| engine 3,4 `IGN L` | `(A:TURB ENG IGNITION SWITCH EX1:1, Enum)` | Enum | none | - | SDK-ENGV | Unverified |
+| engine 3,6 `FUEL L` | `(A:FUEL TANK LEFT MAIN QUANTITY, Gallons)` | Gallons | none | - | SDK-FUELV | Unverified |
+| engine 3,7 `FUEL R` | `(A:FUEL TANK RIGHT MAIN QUANTITY, Gallons)` | Gallons | none | - | SDK-FUELV | Unverified |
+| engine 3,8 `FUEL TOT` | `(A:FUEL TOTAL QUANTITY, Gallons)` | Gallons | none | - | SDK-FUELV | Unverified |
+| engine 4,2 `START R` | `(A:GENERAL ENG STARTER:2, Bool)` | Bool | none | - | SDK-ENGV | Unverified |
+| engine 4,3 `RUN R` | `(A:GENERAL ENG COMBUSTION:2, Bool)` | Bool | none | - | SDK-ENGV | Unverified |
+| engine 4,4 `IGN R` | `(A:TURB ENG IGNITION SWITCH EX1:2, Enum)` | Enum | none | - | SDK-ENGV | Unverified |
+| engine 4,6 `AUTO START` | `(A:GENERAL ENG COMBUSTION:1, Bool)` | Bool | `K:ENGINE_AUTO_START` (long press only) | the control's input event once the Longitude's list is known | SDK-ENGE; README 2.1; SDK-ENGV | Unverified |
+| engine 4,7 `AUTO STOP` | `(A:GENERAL ENG COMBUSTION:1, Bool)` | Bool | `K:ENGINE_AUTO_SHUTDOWN` (long press only) | the control's input event once the Longitude's list is known | SDK-ENGE; README 2.1; SDK-ENGV | Unverified |
+| iceenv 1,2 `ENG AI L` | `(A:ENG ANTI ICE:1, Bool)` | Bool | `K:ANTI_ICE_TOGGLE_ENG1` | the control's input event once the Longitude's list is known | SDK-ENGE; SDK-ENGV | Unverified |
+| iceenv 1,3 `ENG AI R` | `(A:ENG ANTI ICE:2, Bool)` | Bool | `K:ANTI_ICE_TOGGLE_ENG2` | the control's input event once the Longitude's list is known | SDK-ENGE; SDK-ENGV | Unverified |
+| iceenv 1,4 `WING/STAB` | `(A:STRUCTURAL DEICE SWITCH, Bool)` | Bool | `K:TOGGLE_STRUCTURAL_DEICE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| iceenv 1,5 `WSHLD` | `(A:WINDSHIELD DEICE SWITCH, Bool)` | Bool | `K:WINDSHIELD_DEICE_TOGGLE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| iceenv 3,3 `CAB ALT` | `(A:PRESSURIZATION CABIN ALTITUDE, Feet)` | Feet | none | - | SDK-SYSV | Unverified |
+| iceenv 3,4 `CAB RATE` | `(A:PRESSURIZATION CABIN ALTITUDE RATE, Feet/minute)` | Feet/minute | none | - | SDK-SYSV | Unverified |
+| iceenv 3,5 `DIFF` | `(A:PRESSURIZATION PRESSURE DIFFERENTIAL, psi)` | psi | none | - | SDK-SYSV | Unverified |
+| iceenv 3,6 `DUMP` | `(A:PRESSURIZATION DUMP SWITCH, Bool)` | Bool | none | - | SDK-SYSV | Unverified |
+| lights 1,2 `RECOG` | `(A:LIGHT RECOGNITION, Bool)` | Bool | `K:TOGGLE_RECOGNITION_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| lights 1,3 `WING` | `(A:LIGHT WING, Bool)` | Bool | `K:TOGGLE_WING_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| lights 1,4 `LOGO` | `(A:LIGHT LOGO, Bool)` | Bool | `K:TOGGLE_LOGO_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| lights 2,2 `BELTS` | `(A:CABIN SEATBELTS ALERT SWITCH, Bool)` | Bool | `K:CABIN_SEATBELTS_ALERT_SWITCH_TOGGLE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| lights 2,3 `NO SMOKE` | `(A:CABIN NO SMOKING ALERT SWITCH, Bool)` | Bool | `K:CABIN_NO_SMOKING_ALERT_SWITCH_TOGGLE` | the control's input event once the Longitude's list is known | SDK-AMISCE; SDK-SYSV | Unverified |
+| lights 3,2 `CABIN` | `(A:LIGHT CABIN, Bool)` | Bool | `K:TOGGLE_CABIN_LIGHTS` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+| lights 3,3 `PANEL` | `(A:LIGHT PANEL, Bool)` | Bool | `K:PANEL_LIGHTS_TOGGLE` | the control's input event once the Longitude's list is known | SDK-ELECE; SDK-SYSV | Unverified |
+
+Names not used on a key (no row): `K:ZOOM_PLUS` and `K:ZOOM_MINUS` (in the C172 section above; left out
+untested, later), `K:TOGGLE_STARTER1` (SDK-ENGE; the per-side start buttons wait for the input event list),
+the joystick pan events `H:AS3000_TSC_Vertical_1_Joystick_Up`, `_Down`, `_Left` and `_Right` and the PFD's
+`H:AS3000_PFD_1_BARO_INC` / `_DEC` (WT-G3000H; the baro keys use the standard events as the CJ4).

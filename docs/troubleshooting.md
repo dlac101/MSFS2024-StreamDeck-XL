@@ -90,6 +90,7 @@ These keys run a Lua script from the package; without it they do nothing (the pa
 | `XL24-CJ4.lua` | Citation CJ4 step keys that repeat while held: autopilot HDG, CRS, ALT, VS and SPD, radios MHZ, KHZ and BARO, trim TRIM UP, TRIM DN, AIL L, AIL R, RUD L and RUD R | [cj4.md](cj4.md) |
 | `XL24-B737.lua` | 737 MAX 8 step keys that repeat while held: main SPD, HDG and ALT, mcp CRS, V/S and BARO, trim TRIM UP, TRIM DN, AIL L, AIL R, RUD L and RUD R | [b737-max8.md](b737-max8.md) |
 | `XL24-VIEWS.lua` | VisionJet views and outside page view keys and CHASE (their lights too) | [visionjet-sf50.md](visionjet-sf50.md) |
+| `XL24-LONG.lua` | Citation Longitude step keys that repeat while held: autopilot HDG, CRS, ALT, VS and SPD, radios MHZ, KHZ and BARO, trim TRIM UP, TRIM DN, AIL L, AIL R, RUD L and RUD R | [longitude.md](longitude.md) |
 
 PilotsDeck logs two warnings for a missing script (`Plugin/Resources/ScriptManager.cs` at `11bdf1f`):
 `Script File '<file>' does not exist!` when a key that uses it is loaded, and

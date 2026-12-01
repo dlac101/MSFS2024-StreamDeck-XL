@@ -1091,10 +1091,11 @@ with the mouse and check that the key follows without a key being pressed.
 
 ## P5-PKG: package install (C172 G1000)
 
-Reference: [docs/package.md](../docs/package.md). The package `MSFS2024-XL v0.2.ppp` holds five profiles
-(`MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`, `MSFS2024 737 MAX 8`), eight
-Lua scripts (`XL24-SIMRATE.lua`, `XL24-COMPAD.lua`, `XL24-XPDRPAD.lua`, `XL24-A32NX.lua`, `XL24-SF50.lua`,
-`XL24-CJ4.lua`, `XL24-B737.lua`, `XL24-VIEWS.lua`) and one image (`Images/XL24-PadLit.png`). Not yet tested
+Reference: [docs/package.md](../docs/package.md). The package `MSFS2024-XL v0.2.ppp` holds six profiles
+(`MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`, `MSFS2024 737 MAX 8`,
+`MSFS2024 Longitude`), nine Lua scripts (`XL24-SIMRATE.lua`, `XL24-COMPAD.lua`, `XL24-XPDRPAD.lua`,
+`XL24-A32NX.lua`, `XL24-SF50.lua`, `XL24-CJ4.lua`, `XL24-B737.lua`, `XL24-VIEWS.lua`, `XL24-LONG.lua`) and one
+image (`Images/XL24-PadLit.png`). Not yet tested
 with the Profile Manager. Record: date, Stream Deck app version, PilotsDeck version (0.9.7, patched build),
 MSFS 2024 version. Never re-run the PilotsDeck installer or update the plugin for this (docs/installation.md).
 
@@ -1111,19 +1112,19 @@ MSFS 2024 version. Never re-run the PilotsDeck installer or update the plugin fo
   `%APPDATA%\Elgato\StreamDeck\Plugins\com.extension.pilotsdeck.sdPlugin\`) and drop
   `pilotsdeck\MSFS2024-XL\_Releases\MSFS2024-XL v0.2.ppp` on the arrow. Check that the notes and version 0.2
   are shown.
-- [ ] If it lists `MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4` or
-  `MSFS2024 737 MAX 8` as already installed, keep **Remove old Profiles** checked. Click **Install**, click
-  each profile link and pick the XL, wait until it finishes.
+- [ ] If it lists `MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`,
+  `MSFS2024 737 MAX 8` or `MSFS2024 Longitude` as already installed, keep **Remove old Profiles** checked.
+  Click **Install**, click each profile link and pick the XL, wait until it finishes.
 - [ ] The Stream Deck app lists each profile once (no "Copy" profile).
 - [ ] An earlier install's `MSFS2024 C172 POC` (the Phase 1 profile; this package no longer holds it) is left
   as it is: delete it in the Stream Deck app (Preferences > Profiles) if you don't need it, or tick "none".
 - [ ] `Get-FileHash` of the plugin's `Scripts\XL24-COMPAD.lua`, `Scripts\XL24-SIMRATE.lua`,
   `Scripts\XL24-XPDRPAD.lua`, `Scripts\XL24-A32NX.lua`, `Scripts\XL24-SF50.lua`, `Scripts\XL24-CJ4.lua`,
-  `Scripts\XL24-B737.lua` and `Scripts\XL24-VIEWS.lua` equals the sha256 the build printed for the same
-  `Scripts/` entry. The image: record whether the plugin's `Images\XL24-PadLit.png` is there after the install
-  and, if so, whether its `Get-FileHash` equals the sha256 the build printed for `Images/XL24-PadLit.png`. If
-  it is not there, copy it by hand (docs/package.md, "Install").
-- [ ] The plugin's `Profiles\` folder holds the package's five `.streamDeckProfile` files, `DeviceInfo.json`,
+  `Scripts\XL24-B737.lua`, `Scripts\XL24-VIEWS.lua` and `Scripts\XL24-LONG.lua` equals the sha256 the build
+  printed for the same `Scripts/` entry. The image: record whether the plugin's `Images\XL24-PadLit.png` is
+  there after the install and, if so, whether its `Get-FileHash` equals the sha256 the build printed for
+  `Images/XL24-PadLit.png`. If it is not there, copy it by hand (docs/package.md, "Install").
+- [ ] The plugin's `Profiles\` folder holds the package's six `.streamDeckProfile` files, `DeviceInfo.json`,
   and no `_work` folder (note any `MSFS2024 C172 POC.streamDeckProfile` an earlier install left there).
 
 **HT-PKG-2 Mapping (flight needed)**
@@ -2284,3 +2285,98 @@ work the cockpit control with the mouse and check that the key follows.
 - [ ] Record each step's result in the "Verified" cells of aircraft-mappings.md's 737 rows (date, MSFS
   version), the keys that do nothing, the repeat feel (too slow, right, too fast), the numbers, labels and
   steps asked for above, and every fallback or change.
+
+## Citation Longitude profile (LONG-1)
+
+Reference: [docs/longitude.md](../docs/longitude.md). The profile `MSFS2024 Longitude` for the MSFS 2024
+default Cessna Citation Longitude (17 pages, 275 keys), built from the SDK's standard events and SimVars and
+the Working Title G3000 H-events, without the Longitude's input event list. Not yet tested in the app or the
+sim: run this once the Longitude is in your aircraft list. **GEAR, APU START, APU OFF, AUTO START and AUTO
+STOP act on a long press only.** Record: date, MSFS 2024 version, PilotsDeck version, and every fallback or
+changed value you used. Hold times run from key down. Check both directions everywhere: press the key and
+watch the cockpit, then work the cockpit control with the mouse and check that the key follows. Test the pages
+in this order: main, autopilot, gtc, systems, engine, then the others.
+
+**Before you start**
+- [ ] Load a Longitude flight once with the Stream Deck app and PilotsDeck running, wait about 30 s and quit
+  to the menu; copy the plugin's `InputEvents.txt` and the log line that names the aircraft into the
+  repository (docs/longitude.md, "After the purchase").
+- [ ] Install the new package with the Profile Manager, or import `MSFS2024 Longitude.streamDeckProfile` by
+  hand (as the C172 profile, docs/phase2-main-page.md "Import the profile") and copy `XL24-LONG.lua`.
+  `XL24-SIMRATE.lua`, `XL24-COMPAD.lua`, `XL24-XPDRPAD.lua`, `XL24-VIEWS.lua` and `Images/XL24-PadLit.png`
+  must be in the plugin's folders too.
+- [ ] The MobiFlight WASM module is in the Community folder (the GTC keys are H-events).
+- [ ] Pick `MSFS2024 Longitude` on the Stream Deck by hand (no search string yet).
+
+**Folders**
+- [ ] Open every folder key of main (TRIM, VIEWS, SIM RATE, CHECKLIST, MORE), of MORE (GTC, V-SPEEDS, COM PAD,
+  AUTOPILOT, XPDR, RADIOS, SYSTEMS, ENGINE, ICE/ENV, LIGHTS) and VIEWS > OUTSIDE: the named page opens and its
+  back key (1,1) returns.
+
+**Main page**
+- [ ] BAT, PARK, NAV LT, BCN, STRB, LDG, TAXI, PITOT and ICE: both ways; record each key that does nothing or
+  does not follow the cockpit switch (its input event is the fix).
+- [ ] AP, HDG, ALT, VS, NAV, APR, FLC and FD (in flight): each press works the mode and the key's light
+  follows it.
+- [ ] N1, COM1, XPDR, ATC, MAP, CDI, BARO and FLAPS: as on the CJ4 (its checklist section's main page steps).
+- [ ] GEAR (guarded): it shows `DOWN` on the ground, and a short press does nothing. In flight after takeoff
+  a long press raises the gear and GEAR shows `UP`; before landing a long press lowers it. Record it if the
+  long press does nothing (the key has no short press command).
+
+**Autopilot page (MORE > AUTOPILOT)**
+- [ ] The mode keys, BC, YD, BANK and IAS/MACH: as on the CJ4.
+- [ ] HDG+/-, CRS+/-, ALT+/-, VS+/- and SPD+/- (codes 1 to 10): a short press steps once; hold 1, 3 and 10 s:
+  it steps faster the longer it is held, and on release it **stops at once and never runs on**; the readouts
+  in row 3 follow.
+- [ ] A/T: a press arms the autothrottle, a second press disarms it; record whether the key's light follows,
+  on the ground and in flight.
+- [ ] 1,8 and 4,8 show nothing and do nothing.
+
+**GTC page (MORE > GTC)**
+- [ ] Press each of the 24 keys once and record which GTC moves (the pilot's, the copilot's or none) for the
+  GTC1 and the GTC2 keys. If none moves or the wrong one, record it (fallback: the indexes 2 and 3,
+  docs/longitude.md "Fallbacks").
+- [ ] OUT-/OUT+, IN-/IN+ and MID-/MID+ turn the outer, inner and middle knob one step each way; PUSH, LONG and
+  MID PUSH push them; RNG- and RNG+ change the map range (record which way); JOY PUSH pushes the joystick.
+- [ ] No GTC key lights (by design).
+
+**Systems page (MORE > SYSTEMS)**
+- [ ] BAT L and BAT R: both ways; record whether each moves its own battery switch (fallback: the indexes
+  swapped).
+- [ ] GEN L, GEN R, APU GEN and EXT PWR (ground power available): both ways; record each that does nothing.
+- [ ] APU START (guarded): a short press does nothing; a long press starts the APU and APU % rises (record the
+  number shown at full speed: about 100, or about 1). APU START and APU OFF are lit while the APU switch is
+  on. A long press of APU OFF stops the APU.
+- [ ] PUMP L and PUMP R: both ways, lit while the pump switch is on.
+- [ ] AVIONICS, BUS V, BATT A, HYD PSI and XFER (readouts): record each number against the cockpit.
+
+**Engine page (MORE > ENGINE)**
+- [ ] AUTO START (guarded; on the ground with the APU or ground power on): a short press does nothing; a long
+  press starts both engines, and the key lights when engine 1 runs. A long press of AUTO STOP stops both.
+  Record what the sim did.
+- [ ] The readouts as on the CJ4, both engines.
+
+**Other pages**
+- [ ] Trim: SPD BRK (a press toggles the speed brake, the percent follows the handle) and SPLR ARM (both
+  ways); the trim keys (codes 25 to 30) as on the CJ4.
+- [ ] ICE/ENV and LIGHTS: both ways per key, LOGO included; record each light the Longitude lacks.
+- [ ] Views: press each PILOT and INSTR key once and record what the sim shows (the naming pass) and each key
+  that does nothing; then each outside key once, as on the VisionJet.
+- [ ] Radios (codes 11 to 24), XPDR, COM PAD, V-SPEEDS and SIM RATE: as on the CJ4 (its checklist section's
+  steps).
+
+**Never runs on**
+- [ ] Press and release HDG+ very fast ten times: the bug moves ten steps and no step comes after the last
+  release; then hold HDG+ 3 s: it still repeats. Hold two step keys at once: each stops on its own release.
+
+**Other aircraft**
+- [ ] Load another aircraft and pick `MSFS2024 Longitude` by hand: **do not press the keys there** (the
+  events act on that aircraft). Then switch back.
+
+**Controller independence**
+- [ ] The keys work the same with the Xbox Elite controller and with the T.16000M + TWCS connected.
+
+**Results to record**
+- [ ] Record each step's result in the "Verified" cells of aircraft-mappings.md's Longitude rows (date, MSFS
+  version), the keys that do nothing, the GTC index, the view names, the repeat feel (too slow, right, too
+  fast), the numbers asked for above, and every fallback or change.

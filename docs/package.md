@@ -42,7 +42,7 @@ described in [installation.md](installation.md), don't re-run the installer or u
 2. Drop `MSFS2024-XL v<version>.ppp` on the arrow, or browse to it.
 3. Read the notes and the version it shows. If it reports profiles of the same name that are already
    installed (`MSFS2024 C172 G1000`, `MSFS2024 A32NX`, `MSFS2024 VisionJet`, `MSFS2024 CJ4`,
-   `MSFS2024 737 MAX 8`), keep **Remove old Profiles** checked.
+   `MSFS2024 737 MAX 8`, `MSFS2024 Longitude`), keep **Remove old Profiles** checked.
 4. Click **Install**. The Profile Manager stops and starts the Stream Deck app as needed and copies the Lua
    scripts into the plugin's `Scripts` folder (replacing older copies), so you no longer copy them by hand.
    The package also holds one image, `Images/XL24-PadLit.png` (the green of the VisionJet and CJ4 COM pads).
@@ -78,6 +78,10 @@ The `MSFS2024 CJ4` profile has no search string yet: its aircraft string is reco
 The `MSFS2024 737 MAX 8` profile maps the same way with the search string `asobo_b737max`: the plugin log
 names the 737's files under a folder with that name ([b737-max8.md](b737-max8.md), "Profile Manager
 mapping"; whether the BBJ variant has the same string is not known); not yet tested.
+
+The `MSFS2024 Longitude` profile has no search string yet: its aircraft string is recorded at the first
+Longitude flight ([longitude.md](longitude.md), "Profile Manager mapping"), so pick that profile on the
+Stream Deck by hand until then.
 
 ## Update to a newer package
 

@@ -160,3 +160,22 @@ alignment.
 
 Main 2,8 and 4,8 are empty: they are kept for the OVHD and MORE folder keys of a later set
 ([b737-max8.md](b737-max8.md), "Not on these pages, and why").
+
+## MSFS2024 Longitude pages
+
+The Citation Longitude profile `MSFS2024 Longitude` ([longitude.md](longitude.md), generated, not yet
+sim-tested) keeps the CJ4 profile's main grid and folder positions, and the same rules: one main page (no back
+key), the back key at 1,1 on every child page, at most two folder levels. 17 pages: main, the five pages its
+folder keys open, outside under VIEWS and ten pages under MORE.
+
+| Main page key | Child page | Holds now |
+|---|---|---|
+| 1,7 `TRIM` | trim | the CJ4's trim page (hold to repeat by `XL24-LONG.lua`) plus SPD BRK and SPLR ARM |
+| 1,8 `VIEWS` | views | the VisionJet's views page (`XL24-VIEWS.lua`) with generic pilot and instrument view titles |
+| views 1,8 `OUTSIDE` | outside (second level) | the VisionJet's outside page as it is |
+| 3,7 `SIM RATE` | simrate | the CJ4's sim rate page as it is (`XL24-SIMRATE.lua`) |
+| 3,8 `CHECKLIST` | checklist | the back key only; 1,2 is kept empty for a checklist key |
+| 4,8 `MORE` | more | back key and ten folder keys (second level): 1,2 `GTC` > gtc (two vertical GTCs by H-event), 1,4 `V-SPEEDS` > vspeeds, 1,5 `COM PAD` > compad, 1,6 `AUTOPILOT` > autopilot (plus A/T), 1,7 `XPDR` > xpdr, 1,8 `RADIOS` > radios, 2,2 `SYSTEMS` > systems (batteries, generators, APU, external power, fuel pumps), 2,3 `ENGINE` > engine (plus AUTO START and AUTO STOP), 2,4 `ICE/ENV` > iceenv, 2,5 `LIGHTS` > lights (plus LOGO) |
+
+MORE 1,3 and 2,6 to 2,8 are empty: they are kept for later pages ([longitude.md](longitude.md), "Not on
+these pages, and why").
